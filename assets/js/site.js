@@ -421,7 +421,10 @@
     var toc = "", articles = "";
     posts.forEach(function (p) {
       var pid = slug(p.title);
-      toc += '<li data-post="' + pid + '"' + (toc ? "" : ' class="open"') + '><a href="#' + pid + '" class="toc-post">' + p.title + "</a>";
+      var first = !toc;
+      toc += '<li data-post="' + pid + '"' + (first ? ' class="open"' : "") + '><div class="toc-row">' +
+        (list(p.sections).length ? '<button type="button" class="toc-toggle" aria-expanded="' + first + '" aria-label="Show or hide sections"></button>' : "") +
+        '<a href="#' + pid + '" class="toc-post">' + p.title + "</a></div>";
       if (list(p.sections).length) {
         toc += "<ol>" + p.sections.map(function (s) {
           return '<li><a href="#' + pid + "--" + slug(s.heading) + '">' + s.heading + "</a></li>";
@@ -445,7 +448,27 @@
 
     main.innerHTML = head("Blog", "Notes on chemistry, computation and the history of ideas.") +
       '<div class="blog-layout"><div class="blog-main">' + articles + "</div>" +
-      '<aside class="toc" aria-label="Contents"><div class="toc-inner"><div class="toc-title">Contents</div><ol>' + toc + "</ol></div></aside></div>";
+      '<aside class="toc" aria-label="Contents"><div class="toc-inner">' +
+      '<button type="button" class="toc-title" aria-expanded="true">Contents</button><ol class="toc-list">' + toc + "</ol></div></aside></div>";
+
+    /* Contents panel: click a post's arrow to open or close its sections,
+       click "Contents" to fold the whole list. */
+    var manual = false;
+    /* on phones the contents sit above the posts, so start folded */
+    if (window.matchMedia && matchMedia("(max-width: 900px)").matches) {
+      main.querySelector(".toc").classList.add("folded");
+      main.querySelector(".toc-title").setAttribute("aria-expanded", "false");
+    }
+    function setOpen(li, open) {
+      li.classList.toggle("open", open);
+      var b = li.querySelector(".toc-toggle"); if (b) b.setAttribute("aria-expanded", open);
+    }
+    main.querySelector(".toc").addEventListener("click", function (e) {
+      var tg = e.target.closest(".toc-toggle");
+      if (tg) { manual = true; var li = tg.closest("li[data-post]"); setOpen(li, !li.classList.contains("open")); return; }
+      var tt = e.target.closest(".toc-title");
+      if (tt) { var folded = main.querySelector(".toc").classList.toggle("folded"); tt.setAttribute("aria-expanded", !folded); }
+    });
 
     /* highlight the section currently on screen */
     if ("IntersectionObserver" in window) {
@@ -456,10 +479,12 @@
           if (!en.isIntersecting || !tocLinks[en.target.id]) return;
           main.querySelectorAll(".toc a.active").forEach(function (x) { x.classList.remove("active"); });
           tocLinks[en.target.id].classList.add("active");
-          /* open only the contents of the post being read */
+          /* follow the reader: open the post being read (and, until the reader
+             uses the arrows, close the others) */
           var post = en.target.closest(".post");
           main.querySelectorAll(".toc li[data-post]").forEach(function (li) {
-            li.classList.toggle("open", !!post && li.getAttribute("data-post") === post.id);
+            var here = !!post && li.getAttribute("data-post") === post.id;
+            if (here) setOpen(li, true); else if (!manual) setOpen(li, false);
           });
         });
       }, { rootMargin: "-15% 0px -70% 0px" });
