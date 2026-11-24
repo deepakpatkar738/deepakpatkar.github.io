@@ -13,6 +13,12 @@
 
 window.PUBLICATIONS = [
   {
+    title: "Donor and acceptor branching suppresses hydrogen-bond cooperativity in mixed (NH<sub>3</sub>)<sub>m</sub>(H<sub>2</sub>S)<sub>n</sub> clusters",
+    authors: "Patkar, D.",
+    journal: "ChemRxiv", year: 2026, volume: "", pages: "",
+    doi: "10.26434/chemrxiv.15012364/v1", type: "preprint", tags: ["mta"]
+  },
+  {
     title: "Quantitative examination of C&ndash;H&middot;&middot;&middot;F contacts in 2,2,2-trifluoroacetophenone: unravelling substitution effects on interaction strength",
     authors: "Patkar, D.; Deshmukh, M. M.; Chopra, D.",
     journal: "Chem. Commun.", year: 2026, volume: "", pages: "",

@@ -93,7 +93,6 @@
 
   /* ---------- publications helpers ---------- */
   var PUBS = list(window.PUBLICATIONS).slice().sort(function (a, b) { return (b.year || 0) - (a.year || 0); });
-  PUBS.forEach(function (p, i) { p._n = PUBS.length - i; });
 
   function isMe(name) { return list(S.myNames).some(function (m) { return name.trim().replace(/\.$/, "") === m.replace(/\.$/, ""); }); }
   function authorsHTML(a) {
@@ -136,11 +135,11 @@
     if (p.doi) acts += '<a class="tag" href="https://doi.org/' + esc(p.doi) + '" rel="noopener">DOI</a>';
     if (p.pdf) acts += '<a class="tag" href="' + esc(p.pdf) + '">PDF</a>';
     if (!opts.compact) {
-      if (!p.pdf && p.type !== "forthcoming")
+      if (!p.pdf && p.type === "article")
         acts += '<a class="tag" href="mailto:' + esc(S.email) + "?subject=" + encodeURIComponent("PDF request: " + plain(p.title)) + '">Request PDF</a>';
       acts += '<button class="tag" type="button" data-bib>Cite</button>';
     }
-    return '<li class="pub">' + (opts.compact ? "" : '<span class="n">' + p._n + "</span>") +
+    return '<li class="pub">' +
       '<div class="title">' + p.title + "</div>" +
       '<div class="authors">' + authorsHTML(p.authors) + "</div>" +
       '<div class="venue">' + venue(p) + "</div>" +
@@ -173,7 +172,6 @@
       '<a class="btn" href="' + esc(S.cv) + '" style="margin-top:1.5rem">' + icon("download") + "CV (PDF)</a></div>" +
       "</div>" +
       '<figure class="portrait"><img src="assets/img/portrait.jpg" alt="Portrait of ' + esc(S.name) + '" width="800" height="1000">' +
-      (list(P.currently).length ? '<figcaption><ul class="currently" style="margin:0">' + list(P.currently).map(function (c) { return "<li>" + c + "</li>"; }).join("") + "</ul></figcaption>" : "") +
       "</figure></section>";
 
     if (on("openings") && window.OPENINGS)
@@ -268,7 +266,6 @@
         return '<article class="theme' + (r.image ? '' : ' no-img') + '"><div>' +
           "<h2>" + r.title + "</h2>" + (r.period ? '<div class="period">' + r.period + "</div>" : "") +
           "<p>" + r.text + "</p>" +
-          (list(r.keywords).length ? '<ul class="keywords">' + r.keywords.map(function (k) { return "<li>" + k + "</li>"; }).join("") + "</ul>" : "") +
           "</div>" + (r.image ? '<figure><img src="' + esc(r.image) + '" alt=""></figure>' : "") + "</article>";
       }).join("");
   };

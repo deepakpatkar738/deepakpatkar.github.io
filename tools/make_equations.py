@@ -4,7 +4,7 @@ Uses the same fonts as the Supporting Information PDF (mathptmx, Times).
 Needs a LaTeX installation with latex and dvisvgm (MiKTeX or TeX Live).
 Usage:  python tools/make_equations.py
 """
-import pathlib, subprocess, tempfile, shutil
+import pathlib, re, subprocess, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets" / "img" / "eq"
@@ -29,5 +29,7 @@ for line in (ROOT / "tools" / "equations.txt").read_text(encoding="utf-8").split
                        cwd=tmp, check=True, capture_output=True)
         subprocess.run(["dvisvgm", "--no-fonts", "--exact-bbox", "--zoom=1.4", "eq.dvi", "-o", "eq.svg"],
                        cwd=tmp, check=True, capture_output=True)
-        shutil.copy(pathlib.Path(tmp) / "eq.svg", OUT / f"{name}.svg")
+        svg = (pathlib.Path(tmp) / "eq.svg").read_text(encoding="utf-8")
+        svg = re.sub(r"<!--.*?-->\s*", "", svg, flags=re.S)
+        (OUT / f"{name}.svg").write_text(svg, encoding="utf-8", newline="\n")
     print("wrote", (OUT / f"{name}.svg").relative_to(ROOT))
