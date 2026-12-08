@@ -155,7 +155,9 @@ main.wrap { padding-top: 3.5rem; padding-bottom: 4.5rem; min-height: 60vh; }
 .rows { list-style: none; margin: 0; padding: 0; }
 .rows > li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1.25rem; padding: .85rem 0; border-bottom: 1px solid var(--rule); }
 .rows > li:first-child { padding-top: 0; }
-.rows .when { font-family: var(--mono); font-size: .8rem; color: var(--ink-3); padding-top: .2rem; }
+.rows .when { color: var(--ink-3); }
+/* the CV page keeps its small monospace dates */
+body[data-page="cv"] .rows .when { font-family: var(--mono); font-size: .8rem; padding-top: .2rem; }
 .rows .what { font-weight: 600; }
 .rows .where { color: var(--ink-2); }
 .rows .detail { color: var(--ink-2); font-size: .94rem; margin-top: .25rem; }
@@ -210,7 +212,7 @@ a.tag:hover, button.tag:hover { border-color: var(--accent); color: var(--accent
 .theme { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 2rem; padding: 1.75rem 0; border-top: 1px solid var(--rule); }
 .theme:first-of-type { border-top: 1px solid var(--ink); }
 .theme h2 { font-size: 1.35rem; margin: 0 0 .25rem; }
-.theme .period { font-family: var(--mono); font-size: .78rem; color: var(--ink-3); margin-bottom: .75rem; }
+.theme .period { color: var(--ink-3); margin-bottom: .75rem; }
 .theme p { color: var(--ink-2); max-width: 64ch; }
 .theme figure { margin: 0; border: 1px solid var(--rule); background: #fff; padding: 6px; align-self: start; }
 .theme details { margin-top: 1rem; font-size: .92rem; }
@@ -223,7 +225,7 @@ a.tag:hover, button.tag:hover { border-color: var(--accent); color: var(--accent
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.25rem; }
 .card { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 1.25rem 1.35rem; }
 .card h3 { margin: 0 0 .15rem; font-size: 1.15rem; }
-.card .meta { font-size: .82rem; color: var(--ink-3); margin-bottom: .6rem; }
+.card > h3 + p { margin-top: .5rem; }
 .card p { color: var(--ink-2); font-size: .95rem; }
 .card .actions { display: flex; gap: .5rem; flex-wrap: wrap; }
 
@@ -234,7 +236,7 @@ a.tag:hover, button.tag:hover { border-color: var(--accent); color: var(--accent
 .person .role { font-family: var(--mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); }
 .person .org { font-size: .88rem; color: var(--ink-2); line-height: 1.45; margin: .15rem 0 .45rem; }
 .person .plinks { font-size: .85rem; display: flex; flex-wrap: wrap; gap: .2rem .8rem; }
-.person .mail { font-size: .78rem; color: var(--ink-3); font-family: var(--mono); overflow-wrap: anywhere; margin-top: .2rem; }
+.person .mail { font-size: .88rem; color: var(--ink-3); overflow-wrap: anywhere; margin-top: .2rem; }
 
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
 .gallery figure { margin: 0; }
@@ -246,7 +248,7 @@ a.tag:hover, button.tag:hover { border-color: var(--accent); color: var(--accent
 .blog-main { min-width: 0; }
 .post { padding: 0 0 3rem; margin-bottom: 3rem; border-bottom: 1px solid var(--rule); }
 .post:last-child { border-bottom: 0; }
-.post .meta { font-family: var(--mono); font-size: .78rem; color: var(--ink-3); margin-bottom: .5rem; text-transform: uppercase; letter-spacing: .04em; }
+.post .meta { color: var(--ink-3); margin-bottom: .5rem; }
 .post h2 { margin: 0 0 1rem; font-size: clamp(1.6rem, 3vw, 2rem); letter-spacing: -.01em; }
 .post h3 { font-size: 1.25rem; margin: 2.2rem 0 .7rem; scroll-margin-top: 5rem; }
 .post p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }

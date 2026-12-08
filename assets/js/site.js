@@ -221,7 +221,7 @@
     if (PUBS.some(function (p) { return p.type === "forthcoming"; })) types.push(["forthcoming", "Forthcoming"]);
     var T = window.THESIS;
 
-    main.innerHTML = head("Publications", "Journal articles and preprints. My name is underlined; <a href=\"" + esc((S.links || []).filter(function (l) { return l.id === "scholar"; }).map(function (l) { return l.url; })[0] || "#") + "\">Google Scholar</a> has the citation record.") +
+    main.innerHTML = head("Publications", "") +
       stats +
       '<div class="controls"><input type="search" id="q" placeholder="Search title, author, journal, year" aria-label="Search publications">' +
       '<select id="yr" aria-label="Year"><option value="">All years</option>' + years.map(function (y) { return "<option>" + y + "</option>"; }).join("") + "</select>" +
@@ -261,7 +261,7 @@
 
   PAGES.research = function () {
     var R = list((window.PROFILE || {}).research);
-    main.innerHTML = head("Research", "Quantum chemistry and molecular simulation of weak interactions, metal&ndash;biomolecule systems and materials.") +
+    main.innerHTML = head("Research", "") +
       R.map(function (r) {
         return '<article class="theme' + (r.image ? '' : ' no-img') + '"><div>' +
           "<h2>" + r.title + "</h2>" + (r.period ? '<div class="period">' + r.period + "</div>" : "") +
@@ -271,10 +271,9 @@
   };
 
   PAGES.software = function () {
-    main.innerHTML = head("Software", "Programs I write and maintain for my own research. They are open to anyone who finds them useful.") +
+    main.innerHTML = head("Software", "") +
       '<div class="grid">' + list(window.SOFTWARE).map(function (s) {
         return '<article class="card"><h3>' + s.name + "</h3>" +
-          '<div class="meta">' + [s.kind, s.status].filter(Boolean).join(" &middot; ") + "</div>" +
           "<p>" + s.text + "</p>" +
           '<div class="actions">' + list(s.links).map(function (l) { return '<a class="tag" href="' + esc(l.url) + '" rel="noopener">' + l.label + "</a>"; }).join("") + "</div></article>";
       }).join("") + "</div>";
@@ -282,7 +281,7 @@
 
   PAGES.talks = function () {
     var T = list(window.TALKS), M = list(window.MEETINGS);
-    main.innerHTML = head("Talks", "Presentations at symposia and seminars, followed by other meetings I attended.") +
+    main.innerHTML = head("Talks", "") +
       '<section class="section" style="margin-top:0"><h2>Presentations</h2><ul class="rows">' + T.map(function (t) {
         return '<li><span class="when">' + t.date + '</span><div><div class="what">' + t.title + '</div><div class="where">' + t.event + " &middot; " + t.place + "</div>" +
           (t.note ? '<div class="detail">' + t.note + "</div>" : "") + "</div></li>";
@@ -305,13 +304,13 @@
 
   PAGES.people = function () {
     var P = window.PEOPLE || {};
-    var html = head(on("group") ? "Group" : "People", on("group") ? "Current members, alumni, mentors and collaborators." : "Mentors and collaborators I have worked with.");
+    var html = head(on("group") ? "Group" : "People", "");
     if (on("group")) {
       html += '<section class="section" style="margin-top:0"><h2>Members</h2>' +
         (list(P.group).length ? '<div class="grid people-grid">' + P.group.map(personCard).join("") + "</div>" : '<p class="muted">No members listed yet.</p>') + "</section>";
       if (list(P.alumni).length) html += '<section class="section"><h2>Alumni</h2><div class="grid people-grid">' + P.alumni.map(personCard).join("") + "</div></section>";
     }
-    html += '<section class="section"' + (on("group") ? "" : ' style="margin-top:0"') + '><h2>Mentors</h2><div class="grid people-grid">' + list(P.mentors).map(personCard).join("") + "</div></section>" +
+    html += '<section class="section"' + (on("group") ? "" : ' style="margin-top:0"') + '><h2>Supervisors</h2><div class="grid people-grid">' + list(P.mentors).map(personCard).join("") + "</div></section>" +
       '<section class="section"><h2>Collaborators</h2><div class="grid people-grid">' + list(P.collaborators).map(personCard).join("") + "</div></section>";
     main.innerHTML = html;
   };
@@ -409,11 +408,6 @@
     function slug(s) { return plain(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
     /* a body line that already starts with <p ...>, <table> or <figure> is used as-is */
     function paras(a) { return list(a).map(function (b) { return /^<(p[ >]|table|figure)/.test(b) ? b : "<p>" + b + "</p>"; }).join(""); }
-    function words(p) {
-      var t = plain(p.summary || "") + " " + list(p.body).map(plain).join(" ") + " " +
-        list(p.sections).map(function (s) { return list(s.body).map(plain).join(" "); }).join(" ");
-      return t.split(/\s+/).filter(Boolean).length;
-    }
 
     var toc = "", articles = "";
     posts.forEach(function (p) {
@@ -431,7 +425,7 @@
 
       var refs = typeof p.refs === "string" ? [p.refs] : list(p.refs);
       articles += '<article class="post" id="' + pid + '">' +
-        '<div class="meta">' + [p.date].concat(list(p.tags)).join(" &middot; ") + " &middot; " + Math.max(1, Math.round(words(p) / 200)) + " min read</div>" +
+        '<div class="meta">' + p.date + "</div>" +
         "<h2>" + p.title + "</h2>" +
         (p.summary ? '<p class="lede">' + p.summary + "</p>" : "") +
         (p.image ? '<figure class="post-fig"><img src="' + esc(p.image) + '" alt="">' + (p.imageCaption ? "<figcaption>" + p.imageCaption + "</figcaption>" : "") + "</figure>" : "") +
