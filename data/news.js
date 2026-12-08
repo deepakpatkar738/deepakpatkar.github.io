@@ -9,7 +9,7 @@ window.NEWS = [
   { date: "2026", text: "Awarded the <strong>NAWA Ulam Postdoctoral Fellowship</strong> (Poland), starting 2027." },
   { date: "2026", text: "New sole-author paper on network cooperativity in (HF)<sub>m</sub>(NH<sub>3</sub>)<sub>n</sub> clusters in <em>Phys. Chem. Chem. Phys.</em>" },
   { date: "2026", text: "Preprint on HF&middot;&middot;&middot;H<sub>2</sub>S clusters posted on ChemRxiv." },
-  { date: "Aug 2025", text: "Joined Prof. Wei Zhuang&rsquo;s group as a Postdoctoral Fellow at the State Key Laboratory of Structural Chemistry, Fujian Institute of Research on the Structure of Matter, Chinese Academy of Sciences, Fuzhou, on 18 August 2025." },
+  { date: "Aug 2025", text: "Joined Prof. Wei Zhuang&rsquo;s group as a Postdoctoral Fellow at the State Key Laboratory of Structural Chemistry, Fujian Institute of Research on the Structure of Matter, Chinese Academy of Sciences, Fuzhou, in August 2025." },
   { date: "Jan 2025", text: "Preprint on hydrogen-bond cooperativity in H<sub>2</sub>S and H<sub>2</sub>O clusters posted on ChemRxiv." },
   { date: "2024", text: "Eighth paper accepted in <em>New J. Chem.</em>" },
   { date: "Jan 2024", text: "Successfully defended the PhD thesis (24 January 2024)." },
