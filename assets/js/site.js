@@ -16,6 +16,41 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function on(name) { return F[name] === true; }
   function list(a) { return Array.isArray(a) ? a : []; }
+  function chunk(a, n) { var out = []; for (var i = 0; i < a.length; i += n) out.push(a.slice(i, i + n)); return out; }
+
+  /* A slider: the slides scroll sideways (swipe, the arrow buttons, or the left/right keys). */
+  function slider(id, label, slides) {
+    return '<div class="slider" id="' + id + '" data-slider>' +
+      '<div class="slides" tabindex="0" role="region" aria-label="' + esc(label) + '">' +
+      slides.map(function (s, i) { return '<div class="slide" role="group" aria-label="' + (i + 1) + " of " + slides.length + '">' + s + "</div>"; }).join("") + "</div>" +
+      (slides.length > 1 ? '<div class="slider-bar">' +
+        '<button type="button" class="slider-btn" data-dir="-1" aria-label="Previous">&#8249;</button>' +
+        '<span class="slider-status" aria-live="polite"></span>' +
+        '<button type="button" class="slider-btn" data-dir="1" aria-label="Next">&#8250;</button></div>' : "") +
+      "</div>";
+  }
+  function wireSlider(root) {
+    var track = root.querySelector(".slides"), n = track.children.length;
+    var prev = root.querySelector('[data-dir="-1"]'), next = root.querySelector('[data-dir="1"]'), status = root.querySelector(".slider-status");
+    if (!prev) return;
+    var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches, timer;
+    function now() { return Math.round(track.scrollLeft / track.clientWidth); }
+    function update() {
+      var i = now();
+      status.textContent = (i + 1) + " / " + n;
+      prev.disabled = i <= 0; next.disabled = i >= n - 1;
+    }
+    function go(i) { track.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * track.clientWidth, behavior: calm ? "auto" : "smooth" }); }
+    prev.addEventListener("click", function () { go(now() - 1); });
+    next.addEventListener("click", function () { go(now() + 1); });
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(now() - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); go(now() + 1); }
+    });
+    track.addEventListener("scroll", function () { clearTimeout(timer); timer = setTimeout(update, 60); });
+    window.addEventListener("resize", update);
+    update();
+  }
 
   var ICONS = {
     scholar: '<path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 10a8 8 0 0 1 7.162 3.44L24 9.5 12 0z"/>',
@@ -143,6 +178,7 @@
       '<div class="title">' + p.title + "</div>" +
       '<div class="authors">' + authorsHTML(p.authors) + "</div>" +
       '<div class="venue">' + venue(p) + "</div>" +
+      (p.note && !opts.compact ? '<div class="note">' + p.note + "</div>" : "") +
       '<div class="actions">' + flags + acts + "</div>" +
       (opts.compact ? "" : '<pre class="bib">' + esc(bibtex(p)) + "</pre>") + "</li>";
   }
@@ -177,23 +213,22 @@
     if (on("openings") && window.OPENINGS)
       html += '<div class="notice"><p>' + window.OPENINGS.banner + ' <a href="join.html">Details &rarr;</a></p></div>';
 
-    var shown = 5;
+    var cfg = S.sliders || {};
+    var recent = PUBS.filter(function (p) { return p.type !== "forthcoming"; }).slice(0, cfg.recentPapers || 8);
     html += '<div class="two-col">' +
-      '<section class="section"><h2>News' + (news.length > shown ? '<a class="more" href="#" id="news-more">All news</a>' : "") + "</h2>" +
-      '<ul class="rows compact" id="news">' + news.map(function (n, i) {
-        return "<li" + (i >= shown ? " hidden" : "") + '><span class="when">' + n.date + "</span><span>" + n.text + "</span></li>";
-      }).join("") + "</ul></section>" +
+      '<section class="section"><h2>News</h2>' +
+      slider("news", "News", chunk(news, cfg.newsPerSlide || 4).map(function (g) {
+        return '<ul class="rows compact">' + g.map(function (n) {
+          return '<li><span class="when">' + n.date + "</span><span>" + n.text + "</span></li>";
+        }).join("") + "</ul>";
+      })) + "</section>" +
       '<section class="section"><h2>Recent papers<a class="more" href="publications.html">All papers</a></h2>' +
-      '<ol class="pubs">' + PUBS.filter(function (p) { return p.type !== "forthcoming"; }).slice(0, 3).map(function (p) { return pubItem(p, { compact: true }); }).join("") + "</ol></section></div>";
+      slider("papers", "Recent papers", chunk(recent, cfg.papersPerSlide || 2).map(function (g) {
+        return '<ol class="pubs">' + g.map(function (p) { return pubItem(p, { compact: true }); }).join("") + "</ol>";
+      })) + "</section></div>";
 
     main.innerHTML = html;
-    var more = document.getElementById("news-more");
-    if (more) more.addEventListener("click", function (e) {
-      e.preventDefault();
-      var hidden = document.querySelectorAll("#news li[hidden]");
-      hidden.forEach(function (li) { li.hidden = false; });
-      more.remove();
-    });
+    main.querySelectorAll("[data-slider]").forEach(wireSlider);
   };
 
   PAGES.publications = function () {
@@ -317,7 +352,7 @@
 
   PAGES.gallery = function () {
     var albums = list(window.GALLERY).filter(function (a) { return list(a.photos).length; });
-    main.innerHTML = head("Gallery", "Conferences, events and moments from the lab.") +
+    main.innerHTML = head("Gallery", "") +
       albums.map(function (a, i) {
         return '<section class="section"' + (i === 0 ? ' style="margin-top:0"' : "") + "><h2>" + a.title +
           (a.date ? '<span class="more muted">' + a.date + "</span>" : "") + "</h2>" +
@@ -384,6 +419,38 @@
       '<section class="section"><h2>Publications and talks</h2><p>See <a href="publications.html">Publications</a> and <a href="talks.html">Talks</a>.</p></section>';
   };
 
+  PAGES.links = function () {
+    var secs = list(window.LINKS);
+    main.innerHTML = head("Links", "") +
+      '<div class="controls"><input type="search" id="lq" placeholder="Search the links" aria-label="Search the links"></div>' +
+      '<div id="link-out">' + secs.map(function (s) {
+        return '<section class="section link-sec"><h2>' + s.title + "</h2>" + list(s.groups).map(function (g) {
+          return '<div class="link-group"><h3>' + g.name + '</h3><ul class="linklist">' + list(g.items).map(function (it) {
+            return '<li><a href="' + esc(it.url) + '" target="_blank" rel="noopener">' + it.name + "</a>" +
+              (it.note ? ' <span class="note">&ndash; ' + it.note + "</span>" : "") + "</li>";
+          }).join("") + "</ul></div>";
+        }).join("") + "</section>";
+      }).join("") + '</div><p class="empty" id="link-empty" hidden>No links match.</p>';
+
+    var q = document.getElementById("lq");
+    q.addEventListener("input", function () {
+      var v = q.value.trim().toLowerCase(), any = false;
+      main.querySelectorAll(".link-sec").forEach(function (sec) {
+        var secHit = false;
+        sec.querySelectorAll(".link-group").forEach(function (g) {
+          var gHit = false;
+          g.querySelectorAll("li").forEach(function (li) {
+            var hit = !v || li.textContent.toLowerCase().indexOf(v) >= 0;
+            li.hidden = !hit; if (hit) gHit = true;
+          });
+          g.hidden = !gHit; if (gHit) secHit = true;
+        });
+        sec.hidden = !secHit; if (secHit) any = true;
+      });
+      document.getElementById("link-empty").hidden = any;
+    });
+  };
+
   PAGES.teaching = function () {
     var T = window.TEACHING || {};
     main.innerHTML = head("Teaching", T.intro || "") +
@@ -437,7 +504,7 @@
         "</article>";
     });
 
-    main.innerHTML = head("Blog", "Notes on chemistry, computation and the history of ideas.") +
+    main.innerHTML = head("Blog", "") +
       '<div class="blog-layout"><div class="blog-main">' + articles + "</div>" +
       '<aside class="toc" aria-label="Contents"><div class="toc-inner">' +
       '<button type="button" class="toc-title" aria-expanded="true">Contents</button><ol class="toc-list">' + toc + "</ol></div></aside></div>";

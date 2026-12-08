@@ -22,7 +22,7 @@ window.SITE = {
   phone: "+91-7974929700",
   showPhone: false,                // true = phone number appears in the footer
   cv: "DP_CV.pdf",
-  copyrightYear: 2025,             // year shown in the footer
+  copyrightYear: 2023,             // year shown in the footer
 
   /* Name highlighted in every author list. Add other spellings if needed. */
   myNames: ["Patkar, D.", "Patkar, D"],
@@ -43,6 +43,9 @@ window.SITE = {
 
   /* Only used when features.citationStats is true. Copy from Google Scholar. */
   citationStats: { citations: null, hIndex: null, i10: null, updated: "" },
+
+  /* Home page sliders: items per slide, and how many recent papers the slider holds. */
+  sliders: { newsPerSlide: 4, papersPerSlide: 2, recentPapers: 8 },
 
   /* Links shown as icons. show: false hides one without deleting it. */
   links: [
@@ -70,6 +73,7 @@ window.SITE = {
     { label: "Gallery",      href: "gallery.html",  feature: "gallery" },
     { label: "Blog",         href: "blog.html",     feature: "blog" },
     { label: "Join us",      href: "join.html",     feature: "openings" },
-    { label: "CV",           href: "cv.html" }
+    { label: "CV",           href: "cv.html" },
+    { label: "Links",        href: "links.html" }
   ]
 };

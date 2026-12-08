@@ -9,9 +9,17 @@
           "forthcoming"  accepted / in press (not counted in the totals)
    tags:  link a paper to a theme on the Research page (see profile.js)
    pdf:   optional path to a PDF you are allowed to share, e.g. "papers/x.pdf"
+   note:  optional extra line under the venue, e.g. which version of a preprint
    ========================================================================== */
 
 window.PUBLICATIONS = [
+  {
+    title: "How water content and branching shape the cooperativity of individual hydrogen bonds: from pure H<sub>2</sub>S to mixed H<sub>2</sub>O&ndash;H<sub>2</sub>S clusters",
+    authors: "Patkar, D.",
+    journal: "ChemRxiv", year: 2026, volume: "", pages: "",
+    doi: "10.26434/chemrxiv-2025-gwdd6/v2", type: "preprint", tags: ["mta"],
+    note: "Version 2, December 2026. Version 1 (January 2025) was titled &ldquo;Uncovering the individual hydrogen bond strengths and cooperativity in pure (H<sub>2</sub>S)<sub>n</sub> and mixed (H<sub>2</sub>O)<sub>m</sub>(H<sub>2</sub>S)<sub>n</sub> (m + n = 2 to 8) clusters&rdquo;."
+  },
   {
     title: "Donor and acceptor branching suppresses hydrogen-bond cooperativity in mixed (NH<sub>3</sub>)<sub>m</sub>(H<sub>2</sub>S)<sub>n</sub> clusters",
     authors: "Patkar, D.",
@@ -35,12 +43,6 @@ window.PUBLICATIONS = [
     authors: "Patkar, D.",
     journal: "Phys. Chem. Chem. Phys.", year: 2026, volume: "28", pages: "25990&ndash;26000",
     doi: "10.1039/d6cp02870e", type: "article", tags: ["mta"]
-  },
-  {
-    title: "Uncovering the individual hydrogen bond strengths and cooperativity in pure (H<sub>2</sub>S)<sub>n</sub> and mixed (H<sub>2</sub>O)<sub>m</sub>(H<sub>2</sub>S)<sub>n</sub> (m + n = 2 to 8) clusters",
-    authors: "Patkar, D.",
-    journal: "ChemRxiv", year: 2025, volume: "", pages: "",
-    doi: "10.26434/chemrxiv-2025-gwdd6", type: "preprint", tags: ["mta"]
   },
   {
     title: "Hydrogen bond strengths in microhydrated clusters of HNO and HONO: energetic insights via molecular tailoring approach",

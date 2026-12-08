@@ -240,13 +240,13 @@ window.POSTS = [
       {
         heading: "Hydrogen sulfide",
         body: [
-          "H<sub>2</sub>S is the weakest of the four. The S&ndash;H&middot;&middot;&middot;S bonds in (H<sub>2</sub>S)<sub>n</sub> are about 2 to 4 kcal/mol, and as dimers 1.7 to 3.0 kcal/mol. Cooperativity is almost absent: &minus;0.1 to 0.9 kcal/mol per bond, compared with up to about 7 kcal/mol for O&ndash;H&middot;&middot;&middot;O in water. This weak cooperativity is one likely reason why the hydrogen bonds in H<sub>2</sub>S clusters stay so much weaker than those in water."
+          "H<sub>2</sub>S is the weakest of the four. In the pure (H<sub>2</sub>S)<sub>n</sub> clusters of three to eight molecules, each S&ndash;H&middot;&middot;&middot;S bond is worth only 1.68 to 3.00 kcal/mol, and the value changes little as the cluster grows. The network adds almost nothing: the cooperativity contribution lies between &minus;0.03 and 0.90 kcal/mol per bond and makes up less than a quarter of the total (16 to 22%). A few bonds are even slightly weakened by their neighbours. In water the same quantity reaches 7.0 kcal/mol. This weak cooperativity is one likely reason why the hydrogen bonds in H<sub>2</sub>S clusters stay so much weaker than those in water."
         ]
       },
       {
         heading: "What the comparison shows",
         body: [
-          "<table class=\"data\"><caption>Energies in kcal/mol, clusters of 3 to 8 molecules.</caption><thead><tr><th>Cluster</th><th>Bond</th><th>In-cluster energy</th><th>Cooperativity</th></tr></thead><tbody><tr><td>(HF)<sub>n</sub></td><td>F&ndash;H&middot;&middot;&middot;F</td><td>7.9 &ndash; 11.4</td><td>3.2 &ndash; 6.9</td></tr><tr><td>(H<sub>2</sub>O)<sub>n</sub></td><td>O&ndash;H&middot;&middot;&middot;O</td><td>0.3 &ndash; 11.6</td><td>&minus;1.2 &ndash; 7.0</td></tr><tr><td>(NH<sub>3</sub>)<sub>n</sub></td><td>N&ndash;H&middot;&middot;&middot;N</td><td>0.65 &ndash; 5.54</td><td>up to ~1.9</td></tr><tr><td>(H<sub>2</sub>S)<sub>n</sub></td><td>S&ndash;H&middot;&middot;&middot;S</td><td>~2 &ndash; 4</td><td>&minus;0.1 &ndash; 0.9</td></tr></tbody></table>",
+          "<table class=\"data\"><caption>Energies in kcal/mol, clusters of 3 to 8 molecules.</caption><thead><tr><th>Cluster</th><th>Bond</th><th>In-cluster energy</th><th>Cooperativity</th></tr></thead><tbody><tr><td>(HF)<sub>n</sub></td><td>F&ndash;H&middot;&middot;&middot;F</td><td>7.9 &ndash; 11.4</td><td>3.2 &ndash; 6.9</td></tr><tr><td>(H<sub>2</sub>O)<sub>n</sub></td><td>O&ndash;H&middot;&middot;&middot;O</td><td>0.3 &ndash; 11.6</td><td>&minus;1.2 &ndash; 7.0</td></tr><tr><td>(NH<sub>3</sub>)<sub>n</sub></td><td>N&ndash;H&middot;&middot;&middot;N</td><td>0.65 &ndash; 5.54</td><td>up to ~1.9</td></tr><tr><td>(H<sub>2</sub>S)<sub>n</sub></td><td>S&ndash;H&middot;&middot;&middot;S</td><td>1.68 &ndash; 3.00</td><td>&minus;0.03 &ndash; 0.90</td></tr></tbody></table>",
           "The dimer energies differ much less than the in-cluster energies do. What separates a strong network from a weak one is mainly how much each bond is reinforced by the others. HF and water have strong donors and strong cooperativity; ammonia and H<sub>2</sub>S have little of either. What happens when two of these molecules are mixed is the topic of the next post, <a href=\"#mixed-clusters-when-two-molecules-compete\">Mixed clusters</a>."
         ]
       }
@@ -255,7 +255,7 @@ window.POSTS = [
       "Patkar, D.; Ahirwar, M. B.; Gadre, S. R.; Deshmukh, M. M. <em>J. Phys. Chem. A</em> 2021, 125, 8836&ndash;8845. (HF)",
       "Ahirwar, M. B.; Gadre, S. R.; Deshmukh, M. M. <em>J. Phys. Chem. A</em> 2020, 124, 6699&ndash;6706. (water)",
       "Ahirwar, M. B.; Patkar, D.; Yadav, I.; Deshmukh, M. M. <em>Phys. Chem. Chem. Phys.</em> 2021, 23, 17224&ndash;17231. (ammonia)",
-      "Patkar, D. <em>ChemRxiv</em> 2025, doi:10.26434/chemrxiv-2025-gwdd6. (H<sub>2</sub>S; preprint, not yet peer reviewed)"
+      "Patkar, D. How water content and branching shape the cooperativity of individual hydrogen bonds: from pure H<sub>2</sub>S to mixed H<sub>2</sub>O&ndash;H<sub>2</sub>S clusters. <em>ChemRxiv</em> 2026 (version 2), doi:10.26434/chemrxiv-2025-gwdd6/v2. (H<sub>2</sub>S; preprint, not yet peer reviewed)"
     ]
   },
 
@@ -293,7 +293,9 @@ window.POSTS = [
       {
         heading: "Water and hydrogen sulfide",
         body: [
-          "With water and H<sub>2</sub>S the order is O&ndash;H&middot;&middot;&middot;O (up to 11.06 kcal/mol) &gt; O&ndash;H&middot;&middot;&middot;S (1.36 to 6.89) &gt; S&ndash;H&middot;&middot;&middot;O (1.08 to 6.39) &gt; S&ndash;H&middot;&middot;&middot;S (1.35 to 4.23). The dimers follow the same order with smaller values; cooperativity adds up to about 6 kcal/mol. S&ndash;H&middot;&middot;&middot;S bonds in the mixed clusters come out a little stronger than in pure H<sub>2</sub>S, because they sit next to stronger O&ndash;H bonds."
+          "Across the 268 hydrogen bonds of the pure and mixed H<sub>2</sub>S and H<sub>2</sub>O&ndash;H<sub>2</sub>S clusters (three to eight molecules), the four bond types rank O&ndash;H&middot;&middot;&middot;O (mean 7.08 kcal/mol) &gt; S&ndash;H&middot;&middot;&middot;O (4.02) &gt; O&ndash;H&middot;&middot;&middot;S (3.55) &gt; S&ndash;H&middot;&middot;&middot;S (2.27). The acceptor decides first and the donor second: a bond accepted by oxygen is stronger than one accepted by sulfur, and within each pair an O&ndash;H donor beats an S&ndash;H donor.",
+          "Cut out as dimers, O&ndash;H&middot;&middot;&middot;S and S&ndash;H&middot;&middot;&middot;O are almost equally strong (2.66 and 2.59 kcal/mol), so it is the network that pulls them apart: oxygen acceptors gain 2.8 to 3.3 times more cooperative energy than sulfur acceptors that bind the same donor. Overall the network supplies 29% of the bond energy. The average bond is also stronger in the mixed clusters (4.14 kcal/mol) than in pure H<sub>2</sub>S (2.35), and the network supplies 30% of it against 18%.",
+          "Two features of the network explain most of this. The first is water content: the summed cooperative energy of a cluster follows its number of water molecules closely (correlation 0.98) and its size much less (0.54), although composition, size and shape change together in these clusters and the data cannot fully separate them. The second is branching. A bond whose donor and acceptor molecules take part in no other bond of the same role gains 1.94 kcal/mol from the network, while a bond branched on both sides gains only 0.40 kcal/mol. Of the 268 bonds, 35 are anti-cooperative, weaker than their own dimer, and 34 of them are branched on both sides."
         ]
       },
       {
@@ -312,7 +314,7 @@ window.POSTS = [
         heading: "Common threads",
         body: [
           "<table class=\"data\"><thead><tr><th>Mixture</th><th>Strongest bond</th><th>Weakest bond</th></tr></thead><tbody><tr><td>HF / H<sub>2</sub>O</td><td>F&ndash;H&middot;&middot;&middot;O</td><td>O&ndash;H&middot;&middot;&middot;F</td></tr><tr><td>CH<sub>3</sub>OH / H<sub>2</sub>O</td><td>O<sub>M</sub>&ndash;H&middot;&middot;&middot;O<sub>W</sub></td><td>O<sub>W</sub>&ndash;H&middot;&middot;&middot;O<sub>W</sub>, O<sub>W</sub>&ndash;H&middot;&middot;&middot;O<sub>M</sub></td></tr><tr><td>NH<sub>3</sub> / H<sub>2</sub>O</td><td>O&ndash;H&middot;&middot;&middot;N</td><td>N&ndash;H&middot;&middot;&middot;N, N&ndash;H&middot;&middot;&middot;O</td></tr><tr><td>H<sub>2</sub>O / H<sub>2</sub>S</td><td>O&ndash;H&middot;&middot;&middot;O</td><td>S&ndash;H&middot;&middot;&middot;S</td></tr><tr><td>HF / NH<sub>3</sub></td><td>F&ndash;H&middot;&middot;&middot;N</td><td>N&ndash;H&middot;&middot;&middot;F, N&ndash;H&middot;&middot;&middot;N</td></tr><tr><td>HF / H<sub>2</sub>S</td><td>F&ndash;H&middot;&middot;&middot;F</td><td>S&ndash;H&middot;&middot;&middot;S</td></tr></tbody><caption>O<sub>M</sub>: methanol oxygen; O<sub>W</sub>: water oxygen.</caption></table>",
-          "Three lessons repeat across all six mixtures. The donor matters most: the strongest bonds always have the better donor (HF, then O&ndash;H) giving its hydrogen. Cooperativity can change the ranking, as in methanol&ndash;water, so dimer energies alone can mislead. And the largest <em>relative</em> gains often go to weak bonds sitting next to strong ones."
+          "Three lessons repeat across all six mixtures. The strongest bonds usually pair the better donor (HF, then O&ndash;H) with a good acceptor, and in water with H<sub>2</sub>S the acceptor decides first. Cooperativity can change the ranking, as in methanol&ndash;water, so dimer energies alone can mislead. And the largest <em>relative</em> gains often go to weak bonds sitting next to strong ones."
         ]
       }
     ],
@@ -320,7 +322,7 @@ window.POSTS = [
       "Patkar, D.; Ahirwar, M. B.; Shrivastava, S. P.; Deshmukh, M. M. <em>New J. Chem.</em> 2022, 46, 2368&ndash;2379. (HF&ndash;water)",
       "Patkar, D.; Ahirwar, M. B.; Deshmukh, M. M. <em>ChemPhysChem</em> 2022, 23, e202200143. (methanol&ndash;water)",
       "Patkar, D.; Ahirwar, M. B.; Deshmukh, M. M. <em>ChemPhysChem</em> 2022, 23, e202200476. (ammonia&ndash;water)",
-      "Patkar, D. <em>ChemRxiv</em> 2025, doi:10.26434/chemrxiv-2025-gwdd6. (water&ndash;H<sub>2</sub>S; preprint)",
+      "Patkar, D. How water content and branching shape the cooperativity of individual hydrogen bonds: from pure H<sub>2</sub>S to mixed H<sub>2</sub>O&ndash;H<sub>2</sub>S clusters. <em>ChemRxiv</em> 2026 (version 2), doi:10.26434/chemrxiv-2025-gwdd6/v2. (water&ndash;H<sub>2</sub>S; preprint, not yet peer reviewed)",
       "Patkar, D. <em>Phys. Chem. Chem. Phys.</em> 2026, 28, 25990&ndash;26000. (HF&ndash;ammonia)",
       "Patkar, D. <em>ChemRxiv</em> 2026, doi:10.26434/chemrxiv.15010862/v1. (HF&ndash;H<sub>2</sub>S; preprint)"
     ]
