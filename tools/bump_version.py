@@ -7,7 +7,7 @@ when a change does not show up online straight away:
 import pathlib, re, time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-v = time.strftime("%Y%m%d%H%M")
+v = time.strftime("%Y%m%d%H%M%S")
 for page in ROOT.glob("*.html"):
     text = page.read_text(encoding="utf-8")
     new = re.sub(r'((?:href|src)="(?:assets/(?:css|js)|data)/[^"?]+\.(?:css|js))(?:\?v=\w+)?"', r'\1?v=' + v + '"', text)

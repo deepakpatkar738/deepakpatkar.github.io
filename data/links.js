@@ -1,8 +1,8 @@
 /* ==========================================================================
    LINKS  -  the Links page (last item of the menu, after CV).
    Sections > groups > items. To add a link, copy one line and change it.
-   note: optional short comment shown after the name.
-   Names and notes may contain simple HTML such as &ndash; or &amp;.
+   Keep each group a multiple of 3 links so the rows on the page stay full.
+   Names may contain simple HTML such as &ndash; or &amp;.
    ========================================================================== */
 
 window.LINKS = [
@@ -30,7 +30,9 @@ window.LINKS = [
           { name: "Physics and Chemistry of Liquids", url: "https://www.tandfonline.com/journals/gpch20" },
           { name: "Surface Science", url: "https://www.sciencedirect.com/journal/surface-science" },
           { name: "Physical Review Letters", url: "https://journals.aps.org/prl/" },
-          { name: "Chemistry Letters", url: "https://academic.oup.com/chemlett" }
+          { name: "Chemistry Letters", url: "https://academic.oup.com/chemlett" },
+          { name: "Journal of Chemical Theory and Computation", url: "https://pubs.acs.org/journal/jctcce" },
+          { name: "New Journal of Chemistry", url: "https://pubs.rsc.org/en/journals/journalissues/nj" }
         ]
       },
       {
@@ -45,7 +47,9 @@ window.LINKS = [
           { name: "Dalton Transactions", url: "https://pubs.rsc.org/en/journals/journalissues/dt" },
           { name: "Inorganica Chimica Acta", url: "https://www.sciencedirect.com/journal/inorganica-chimica-acta" },
           { name: "Journal of Organometallic Chemistry", url: "https://www.sciencedirect.com/journal/journal-of-organometallic-chemistry" },
-          { name: "Tetrahedron", url: "https://www.sciencedirect.com/journal/tetrahedron" }
+          { name: "Tetrahedron", url: "https://www.sciencedirect.com/journal/tetrahedron" },
+          { name: "Coordination Chemistry Reviews", url: "https://www.sciencedirect.com/journal/coordination-chemistry-reviews" },
+          { name: "European Journal of Inorganic Chemistry", url: "https://chemistry-europe.onlinelibrary.wiley.com/journal/10990682" }
         ]
       },
       {
@@ -57,15 +61,17 @@ window.LINKS = [
           { name: "Chemistry &ndash; A European Journal", url: "https://chemistry-europe.onlinelibrary.wiley.com/journal/15213765" },
           { name: "Green Chemistry", url: "https://pubs.rsc.org/en/journals/journalissues/gc" },
           { name: "Royal Society Open Science", url: "https://royalsocietypublishing.org/journal/rsos" },
-          { name: "Dyes and Pigments", url: "https://www.sciencedirect.com/journal/dyes-and-pigments" }
+          { name: "Dyes and Pigments", url: "https://www.sciencedirect.com/journal/dyes-and-pigments" },
+          { name: "Nature Chemistry", url: "https://www.nature.com/nchem/" },
+          { name: "Nature Communications", url: "https://www.nature.com/ncomms/" }
         ]
       },
       {
         name: "Finding papers",
         items: [
           { name: "Web of Science", url: "https://www.webofscience.com/" },
-          { name: "DOI resolver", url: "https://doi.org/", note: "turns a DOI into the paper" },
-          { name: "ChemRxiv", url: "https://chemrxiv.org/", note: "chemistry preprints" }
+          { name: "DOI resolver", url: "https://doi.org/" },
+          { name: "ChemRxiv", url: "https://chemrxiv.org/" }
         ]
       },
       {
@@ -75,7 +81,8 @@ window.LINKS = [
           { name: "Chemical &amp; Engineering News", url: "https://cen.acs.org/" },
           { name: "Nature", url: "https://www.nature.com/nature/" },
           { name: "Science", url: "https://www.science.org/" },
-          { name: "New Scientist", url: "https://www.newscientist.com/" }
+          { name: "New Scientist", url: "https://www.newscientist.com/" },
+          { name: "ChemistryViews", url: "https://www.chemistryviews.org/" }
         ]
       }
     ]
@@ -88,29 +95,31 @@ window.LINKS = [
         items: [
           { name: "Crystallography Open Database (COD)", url: "https://www.crystallography.net/cod/" },
           { name: "Cambridge Crystallographic Data Centre (CCDC)", url: "https://www.ccdc.cam.ac.uk/" },
-          { name: "CrystalMaker", url: "https://www.crystalmaker.com/", note: "crystal structure software" }
+          { name: "CrystalMaker", url: "https://www.crystalmaker.com/" }
         ]
       },
       {
         name: "Proteins",
         items: [
           { name: "RCSB Protein Data Bank", url: "https://www.rcsb.org/" },
-          { name: "SCOP", url: "https://scop.mrc-lmb.cam.ac.uk/", note: "structural classification of proteins" },
-          { name: "DALI", url: "http://ekhidna2.biocenter.helsinki.fi/dali/", note: "protein structure comparison" }
+          { name: "SCOP", url: "https://scop.mrc-lmb.cam.ac.uk/" },
+          { name: "DALI", url: "http://ekhidna2.biocenter.helsinki.fi/dali/" }
         ]
       },
       {
         name: "Solvation",
         items: [
           { name: "Minnesota Solvation Database", url: "https://conservancy.umn.edu/handle/11299/213300" },
-          { name: "FreeSolv", url: "https://github.com/MobleyLab/FreeSolv", note: "experimental data for testing quantum chemistry" },
-          { name: "CombiSolv-QM and CombiSolv-Exp", url: "https://doi.org/10.1016/j.cej.2021.129307", note: "data for molecular dynamics" }
+          { name: "FreeSolv", url: "https://github.com/MobleyLab/FreeSolv" },
+          { name: "CombiSolv-QM and CombiSolv-Exp", url: "https://doi.org/10.1016/j.cej.2021.129307" }
         ]
       },
       {
         name: "Reference data",
         items: [
-          { name: "XPS elemental data", url: "https://xpssimplified.com/periodictable.php" }
+          { name: "XPS elemental data", url: "https://xpssimplified.com/periodictable.php" },
+          { name: "NIST Chemistry WebBook", url: "https://webbook.nist.gov/chemistry/" },
+          { name: "NIST Computational Chemistry Comparison and Benchmark Database", url: "https://cccbdb.nist.gov/" }
         ]
       }
     ]
@@ -127,17 +136,20 @@ window.LINKS = [
           { name: "Molpro", url: "https://www.molpro.net/" },
           { name: "OpenMolcas", url: "https://gitlab.com/Molcas/OpenMolcas" },
           { name: "TURBOMOLE", url: "https://www.turbomole.org/" },
-          { name: "ADF", url: "https://www.scm.com/", note: "Amsterdam Modeling Suite" },
+          { name: "ADF", url: "https://www.scm.com/" },
           { name: "CP2K", url: "https://www.cp2k.org/" },
           { name: "CRYSTAL", url: "https://www.crystal.unito.it/" },
-          { name: "CASTEP", url: "https://www.castep.org/" }
+          { name: "CASTEP", url: "https://www.castep.org/" },
+          { name: "Q-Chem", url: "https://www.q-chem.com/" },
+          { name: "PySCF", url: "https://pyscf.org/" }
         ]
       },
       {
         name: "Basis sets and pseudopotentials",
         items: [
-          { name: "Basis Set Exchange", url: "https://www.basissetexchange.org/", note: "downloads basis sets and pseudopotentials in many program formats" },
-          { name: "Stuttgart / Cologne pseudopotentials", url: "http://www.tc.uni-koeln.de/PP/index.en.html" }
+          { name: "Basis Set Exchange", url: "https://www.basissetexchange.org/" },
+          { name: "Stuttgart / Cologne pseudopotentials", url: "http://www.tc.uni-koeln.de/PP/index.en.html" },
+          { name: "PseudoDojo", url: "https://www.pseudo-dojo.org/" }
         ]
       },
       {
@@ -148,8 +160,10 @@ window.LINKS = [
           { name: "Multiwfn", url: "http://sobereva.com/multiwfn/" },
           { name: "Bader analysis", url: "https://www.chemistry.mcmaster.ca/bader/aim/" },
           { name: "POLYRATE", url: "https://comp.chem.umn.edu/polyrate/" },
-          { name: "zeo++", url: "https://www.zeoplusplus.org/", note: "pore volume measures" },
-          { name: "Grimme group software (Bonn)", url: "https://www.chemie.uni-bonn.de/grimme/en/software", note: "xtb, DFT-D3, DFT-D4 and other programs" }
+          { name: "zeo++", url: "https://www.zeoplusplus.org/" },
+          { name: "Grimme group software (Bonn)", url: "https://www.chemie.uni-bonn.de/grimme/en/software" },
+          { name: "NCIPLOT", url: "https://github.com/juliacontrerasgarcia/NCIPLOT-4.0" },
+          { name: "Critic2", url: "https://aoterodelaroza.github.io/critic2/" }
         ]
       }
     ]
@@ -165,8 +179,10 @@ window.LINKS = [
           { name: "CHARMM", url: "https://www.charmm.org/" },
           { name: "TINKER", url: "https://dasher.wustl.edu/tinker/" },
           { name: "CPMD", url: "http://www.cpmd.org/" },
-          { name: "TRAVIS", url: "http://www.travis-analyzer.de/", note: "trajectory analysis" },
-          { name: "EMC", url: "http://montecarlo.sourceforge.net/emc/Welcome.html", note: "enhanced Monte Carlo" }
+          { name: "TRAVIS", url: "http://www.travis-analyzer.de/" },
+          { name: "EMC", url: "http://montecarlo.sourceforge.net/emc/Welcome.html" },
+          { name: "GROMACS", url: "https://www.gromacs.org/" },
+          { name: "LAMMPS", url: "https://www.lammps.org/" }
         ]
       },
       {
@@ -178,9 +194,9 @@ window.LINKS = [
           { name: "Avogadro", url: "https://avogadro.cc/" },
           { name: "WebMO", url: "https://www.webmo.net/" },
           { name: "CYLview", url: "https://www.cylview.org/" },
-          { name: "VESTA", url: "https://jp-minerals.org/vesta/en/", note: "solid-state structures and electron densities" },
+          { name: "VESTA", url: "https://jp-minerals.org/vesta/en/" },
           { name: "Swiss-PdbViewer", url: "https://spdbv.unil.ch/" },
-          { name: "Open Babel", url: "https://openbabel.org/", note: "file format conversion" }
+          { name: "Open Babel", url: "https://openbabel.org/" }
         ]
       },
       {
@@ -195,7 +211,9 @@ window.LINKS = [
           { name: "Rosetta", url: "https://www.rosettacommons.org/" },
           { name: "ClusPro", url: "https://cluspro.bu.edu/" },
           { name: "MODELLER", url: "https://salilab.org/modeller/" },
-          { name: "SWISS-MODEL", url: "https://swissmodel.expasy.org/" }
+          { name: "SWISS-MODEL", url: "https://swissmodel.expasy.org/" },
+          { name: "AutoDock Vina", url: "https://vina.scripps.edu/" },
+          { name: "AlphaFold Protein Structure Database", url: "https://alphafold.ebi.ac.uk/" }
         ]
       },
       {
@@ -203,8 +221,10 @@ window.LINKS = [
         items: [
           { name: "BLAST (NCBI)", url: "https://blast.ncbi.nlm.nih.gov/" },
           { name: "FASTA (EBI)", url: "https://www.ebi.ac.uk/jdispatcher/sss/fasta" },
-          { name: "Clustal Omega (EBI)", url: "https://www.ebi.ac.uk/jdispatcher/msa/clustalo", note: "multiple sequence alignment" },
-          { name: "T-Coffee", url: "https://tcoffee.org/", note: "multiple sequence alignment" }
+          { name: "Clustal Omega (EBI)", url: "https://www.ebi.ac.uk/jdispatcher/msa/clustalo" },
+          { name: "T-Coffee", url: "https://tcoffee.org/" },
+          { name: "HMMER (EBI)", url: "https://www.ebi.ac.uk/Tools/hmmer/" },
+          { name: "MAFFT", url: "https://mafft.cbrc.jp/alignment/server/" }
         ]
       }
     ]
@@ -218,7 +238,9 @@ window.LINKS = [
           { name: "CECAM", url: "https://www.cecam.org/" },
           { name: "Psi-k", url: "https://psi-k.net/" },
           { name: "Collaborative Computational Projects (CCPs)", url: "https://www.ccp.ac.uk/" },
-          { name: "Computational Chemistry List (CCL)", url: "https://ccl.net/" }
+          { name: "Computational Chemistry List (CCL)", url: "https://ccl.net/" },
+          { name: "Molecular Sciences Software Institute (MolSSI)", url: "https://molssi.org/" },
+          { name: "Computational Chemistry Highlights", url: "https://www.compchemhighlights.org/" }
         ]
       }
     ]

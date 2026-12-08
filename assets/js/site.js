@@ -426,8 +426,7 @@
       '<div id="link-out">' + secs.map(function (s) {
         return '<section class="section link-sec"><h2>' + s.title + "</h2>" + list(s.groups).map(function (g) {
           return '<div class="link-group"><h3>' + g.name + '</h3><ul class="linklist">' + list(g.items).map(function (it) {
-            return '<li><a href="' + esc(it.url) + '" target="_blank" rel="noopener">' + it.name + "</a>" +
-              (it.note ? ' <span class="note">&ndash; ' + it.note + "</span>" : "") + "</li>";
+            return '<li><a href="' + esc(it.url) + '" target="_blank" rel="noopener">' + it.name + "</a></li>";
           }).join("") + "</ul></div>";
         }).join("") + "</section>";
       }).join("") + '</div><p class="empty" id="link-empty" hidden>No links match.</p>';

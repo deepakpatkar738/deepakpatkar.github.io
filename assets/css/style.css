@@ -378,6 +378,6 @@ li.open > .toc-row .toc-toggle::before { transform: rotate(45deg); }
 /* links page */
 #link-out > .section:first-child { margin-top: 1.5rem; }
 .link-group h3 { font-size: 1.02rem; margin: 1.5rem 0 .5rem; color: var(--ink-2); }
-.linklist { list-style: none; margin: 0; padding: 0; columns: 3 230px; column-gap: 2rem; }
-.linklist li { break-inside: avoid; padding: .22rem 0; line-height: 1.4; }
-.linklist .note { color: var(--ink-3); font-size: .88rem; }
+.linklist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2rem; row-gap: .1rem; }
+.linklist li { padding: .22rem 0; line-height: 1.4; }
+@media (max-width: 720px) { .linklist { grid-template-columns: 1fr; } }
