@@ -40,7 +40,8 @@ window.GALLERY = [
     photos: [
       { src: GL + "ahmedabad-2024-07-sail-bridge.jpg", caption: "" },
       { src: GL + "ahmedabad-2024-07-arch-bridge-01.jpg", caption: "" },
-      { src: GL + "ahmedabad-2024-07-arch-bridge-02.jpg", caption: "" }
+      { src: GL + "ahmedabad-2024-07-arch-bridge-02.jpg", caption: "" },
+      { src: GL + "ahmedabad-2024-07-gandhi-ashram.jpg", caption: "" }
     ]
   },
   {
@@ -73,7 +74,8 @@ window.GALLERY = [
       { src: GL + "phd-defence-08.jpg", caption: "PhD defence day" },
       { src: GL + "phd-defence-09.jpg", caption: "PhD defence day" },
       { src: GL + "phd-defence-10.jpg", caption: "PhD defence day" },
-      { src: GL + "phd-defence-11.jpg", caption: "PhD defence day" }
+      { src: GL + "phd-defence-11.jpg", caption: "PhD defence day" },
+      { src: GL + "phd-defence-12.jpg", caption: "PhD defence day" }
     ]
   },
   {
