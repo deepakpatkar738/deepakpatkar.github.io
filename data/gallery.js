@@ -17,9 +17,9 @@ var GL = "assets/img/gallery/";
    Captions and order follow the old Google Sites gallery. */
 window.GALLERY = [
   {
-    title: "Fuzhou, China",
-    date: "September &ndash; October 2025",
-    text: "After joining the Fujian Institute of Research on the Structure of Matter, Chinese Academy of Sciences.",
+    title: "China",
+    date: "2025 &ndash; 2026",
+    text: "Life in China since joining the Fujian Institute of Research on the Structure of Matter, Chinese Academy of Sciences.",
     photos: [
       { src: GL + "fuzhou-2025-10-hall-entrance.jpg", caption: "Traditional hall entrance, October 2025" },
       { src: GL + "fuzhou-2025-09-reception-guests.jpg", caption: "Reception, September 2025" },
@@ -30,7 +30,17 @@ window.GALLERY = [
       { src: GL + "fuzhou-2025-09-stone-lion.jpg", caption: "With friends, September 2025" },
       { src: GL + "fuzhou-friends-01.jpg", caption: "With a friend" },
       { src: GL + "fuzhou-friends-02.jpg", caption: "With a friend" },
-      { src: EV + "event-01.jpg", caption: "" }
+      { src: EV + "event-01.jpg", caption: "" },
+      { src: GL + "china-2026-01.jpg", caption: "" },
+      { src: GL + "china-2026-02.jpg", caption: "" },
+      { src: GL + "china-2026-03.jpg", caption: "" },
+      { src: GL + "china-2026-04.jpg", caption: "" },
+      { src: GL + "china-2026-05.jpg", caption: "" },
+      { src: GL + "china-2026-06.jpg", caption: "" },
+      { src: GL + "china-2026-07.jpg", caption: "" },
+      { src: GL + "china-2026-08.jpg", caption: "" },
+      { src: GL + "china-2026-09.jpg", caption: "" },
+      { src: GL + "china-2026-10.jpg", caption: "" }
     ]
   },
   {
