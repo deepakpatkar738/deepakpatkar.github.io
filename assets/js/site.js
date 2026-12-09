@@ -232,7 +232,7 @@
   };
 
   PAGES.publications = function () {
-    var counted = PUBS.filter(function (p) { return p.type !== "forthcoming"; });
+    var counted = PUBS.filter(function (p) { return p.type !== "forthcoming" && !p.published; });
     var articles = counted.filter(function (p) { return p.type === "article"; }).length;
     var pre = counted.filter(function (p) { return p.type === "preprint"; }).length;
     var first = counted.filter(function (p) { return role(p) === "first" || role(p) === "sole"; }).length;

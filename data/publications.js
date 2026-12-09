@@ -48,7 +48,7 @@ window.PUBLICATIONS = [
     title: "From weak to functional: network cooperativity and anti-cooperativity in cyclic neutral (HF)<sub>m</sub>(NH<sub>3</sub>)<sub>n</sub> hydrogen bonded clusters",
     authors: "Patkar, D.",
     journal: "ChemRxiv", year: 2026, volume: "", pages: "",
-    doi: "10.26434/chemrxiv.15006482/v1", type: "preprint", tags: ["mta"],
+    doi: "10.26434/chemrxiv.15006482/v1", type: "preprint", tags: ["mta"], published: true,
     note: "Preprint of the article published in <em>Phys. Chem. Chem. Phys.</em> 2026, 28, 25990&ndash;26000."
   },
   {
