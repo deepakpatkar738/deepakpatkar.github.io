@@ -45,6 +45,13 @@ window.PUBLICATIONS = [
     doi: "10.1039/d6cp02870e", type: "article", tags: ["mta"]
   },
   {
+    title: "From weak to functional: network cooperativity and anti-cooperativity in cyclic neutral (HF)<sub>m</sub>(NH<sub>3</sub>)<sub>n</sub> hydrogen bonded clusters",
+    authors: "Patkar, D.",
+    journal: "ChemRxiv", year: 2026, volume: "", pages: "",
+    doi: "10.26434/chemrxiv.15006482/v1", type: "preprint", tags: ["mta"],
+    note: "Preprint of the article published in <em>Phys. Chem. Chem. Phys.</em> 2026, 28, 25990&ndash;26000."
+  },
+  {
     title: "Hydrogen bond strengths in microhydrated clusters of HNO and HONO: energetic insights via molecular tailoring approach",
     authors: "Ismail, T. M.; Patkar, D.; Sajith, P. K.; Deshmukh, M. M.",
     journal: "New J. Chem.", year: 2024, volume: "48", pages: "11591&ndash;11605",

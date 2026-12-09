@@ -235,7 +235,7 @@
     var counted = PUBS.filter(function (p) { return p.type !== "forthcoming"; });
     var articles = counted.filter(function (p) { return p.type === "article"; }).length;
     var pre = counted.filter(function (p) { return p.type === "preprint"; }).length;
-    var first = counted.filter(function (p) { return role(p) === "first"; }).length;
+    var first = counted.filter(function (p) { return role(p) === "first" || role(p) === "sole"; }).length;
     var sole = counted.filter(function (p) { return role(p) === "sole"; }).length;
     var stats = '<div class="stats">' +
       "<div><b>" + articles + "</b><span>Journal articles</span></div>" +

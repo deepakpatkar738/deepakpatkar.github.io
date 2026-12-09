@@ -36,7 +36,7 @@ window.CV = [
     ]
   },
   {
-    heading: "Fellowships and scholarships",
+    heading: "Fellowships",
     rows: [
       { when: "2027", what: "NAWA Ulam Postdoctoral Fellowship", where: "Polish National Agency for Academic Exchange", detail: "" },
       { when: "2025 &ndash; 2027", what: "CAS Postdoctoral Fellowship", where: "Chinese Academy of Sciences", detail: "" },
@@ -68,9 +68,9 @@ window.CV = [
   {
     heading: "Software",
     rows: [
-      { when: "Quantum chemistry", what: "", where: "Gaussian 16, Q-Chem, PySCF, CP2K.", detail: "" },
-      { when: "Analysis", what: "", where: "Multiwfn, AIMAll (QTAIM).", detail: "" },
-      { when: "Simulation", what: "", where: "LAMMPS, RASPA.", detail: "" },
+      { when: "Quantum chemistry", what: "", where: "Gaussian 16, Q-Chem, PySCF, CP2K, VASP.", detail: "" },
+      { when: "Analysis", what: "", where: "Multiwfn, AIMAll (QTAIM), VASPKIT.", detail: "" },
+      { when: "Simulation", what: "", where: "AmberTools, GROMACS, LAMMPS, RASPA.", detail: "" },
       { when: "Modelling", what: "", where: "pymatgen, RDKit, Discovery Studio, Spartan, ChemDraw.", detail: "" },
       { when: "Visualisation", what: "", where: "PyMOL, ChimeraX, VESTA, OVITO, ChemCraft, GaussView.", detail: "" }
     ]
