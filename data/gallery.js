@@ -29,7 +29,8 @@ window.GALLERY = [
       { src: GL + "fuzhou-2025-09-institute-entrance.jpg", caption: "Institute entrance, September 2025" },
       { src: GL + "fuzhou-2025-09-stone-lion.jpg", caption: "With friends, September 2025" },
       { src: GL + "fuzhou-friends-01.jpg", caption: "With a friend" },
-      { src: GL + "fuzhou-friends-02.jpg", caption: "With a friend" }
+      { src: GL + "fuzhou-friends-02.jpg", caption: "With a friend" },
+      { src: EV + "event-01.jpg", caption: "" }
     ]
   },
   {
@@ -40,17 +41,6 @@ window.GALLERY = [
       { src: GL + "ahmedabad-2024-07-sail-bridge.jpg", caption: "" },
       { src: GL + "ahmedabad-2024-07-arch-bridge-01.jpg", caption: "" },
       { src: GL + "ahmedabad-2024-07-arch-bridge-02.jpg", caption: "" }
-    ]
-  },
-  {
-    title: "Scientific meetings",
-    date: "",
-    text: "",
-    photos: [
-      { src: EV + "event-01.jpg", caption: "" },
-      { src: GL + "national-science-day.jpg", caption: "National Science Day" },
-      { src: GL + "seminar-group.jpg", caption: "Seminar group photo" },
-      { src: GL + "conference-group-outdoors.jpg", caption: "Conference group photo" }
     ]
   },
   {
@@ -88,21 +78,24 @@ window.GALLERY = [
     ]
   },
   {
-    title: "National Seminar, Sagar",
+    title: "National Seminar, Sagar and National Science Day",
     date: "March 2023",
     text: "National Seminar on &ldquo;Recent Advances in Chemical Sciences&rdquo;, Department of Chemistry, Dr. Harisingh Gour Vishwavidyalaya, Sagar.",
     photos: [
       { src: EV + "event-04.jpg", caption: "National Seminar on Recent Advances in Chemical Sciences" },
       { src: EV + "event-02.jpg", caption: "Poster session" },
-      { src: EV + "event-03.jpg", caption: "" }
+      { src: EV + "event-03.jpg", caption: "" },
+      { src: GL + "conference-group-outdoors.jpg", caption: "Conference group photo" },
+      { src: GL + "national-science-day.jpg", caption: "National Science Day" }
     ]
   },
   {
-    title: "Teaching",
+    title: "Teaching and institutional meeting",
     date: "2021 &ndash; 2023",
     text: "",
     photos: [
-      { src: EV + "event-22.jpg", caption: "Teaching" }
+      { src: EV + "event-22.jpg", caption: "Teaching" },
+      { src: GL + "seminar-group.jpg", caption: "Seminar group photo" }
     ]
   },
   {
