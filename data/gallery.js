@@ -78,15 +78,14 @@ window.GALLERY = [
     ]
   },
   {
-    title: "National Seminar, Sagar and National Science Day",
+    title: "National Seminar, Sagar",
     date: "March 2023",
     text: "National Seminar on &ldquo;Recent Advances in Chemical Sciences&rdquo;, Department of Chemistry, Dr. Harisingh Gour Vishwavidyalaya, Sagar.",
     photos: [
       { src: EV + "event-04.jpg", caption: "National Seminar on Recent Advances in Chemical Sciences" },
       { src: EV + "event-02.jpg", caption: "Poster session" },
       { src: EV + "event-03.jpg", caption: "" },
-      { src: GL + "conference-group-outdoors.jpg", caption: "Conference group photo" },
-      { src: GL + "national-science-day.jpg", caption: "National Science Day" }
+      { src: GL + "conference-group-outdoors.jpg", caption: "Conference group photo" }
     ]
   },
   {
@@ -95,7 +94,8 @@ window.GALLERY = [
     text: "",
     photos: [
       { src: EV + "event-22.jpg", caption: "Teaching" },
-      { src: GL + "seminar-group.jpg", caption: "Seminar group photo" }
+      { src: GL + "seminar-group.jpg", caption: "Seminar group photo" },
+      { src: GL + "national-science-day.jpg", caption: "National Science Day" }
     ]
   },
   {
