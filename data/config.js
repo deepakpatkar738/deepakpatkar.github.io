@@ -69,11 +69,11 @@ window.SITE = {
     { label: "Software",     href: "software.html" },
     { label: "Talks",        href: "talks.html" },
     { label: "People",       href: "people.html" },
-    { label: "CV",           href: "cv.html" },
     { label: "Teaching",     href: "teaching.html", feature: "teaching" },
     { label: "Gallery",      href: "gallery.html",  feature: "gallery" },
     { label: "Blog",         href: "blog.html",     feature: "blog" },
     { label: "Join us",      href: "join.html",     feature: "openings" },
-    { label: "Links",        href: "links.html" }
+    { label: "Links",        href: "links.html" },
+    { label: "CV",           href: "cv.html" }
   ]
 };

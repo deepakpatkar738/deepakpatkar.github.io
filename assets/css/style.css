@@ -156,8 +156,8 @@ main.wrap { padding-top: 3.5rem; padding-bottom: 4.5rem; min-height: 60vh; }
 .rows > li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1.25rem; padding: .85rem 0; border-bottom: 1px solid var(--rule); }
 .rows > li:first-child { padding-top: 0; }
 .rows .when { color: var(--ink-3); }
-/* the CV page keeps its small monospace dates */
-body[data-page="cv"] .rows .when { font-family: var(--mono); font-size: .8rem; padding-top: .2rem; }
+/* CV page: a wider label column for headings such as "Quantum chemistry" */
+@media (min-width: 561px) { body[data-page="cv"] .rows > li { grid-template-columns: 10rem minmax(0, 1fr); } }
 .rows .what { font-weight: 600; }
 .rows .where { color: var(--ink-2); }
 .rows .detail { color: var(--ink-2); font-size: .94rem; margin-top: .25rem; }

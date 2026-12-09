@@ -1,13 +1,16 @@
 /* ==========================================================================
    CV PAGE  -  the full PDF is DP_CV.pdf (replace that file to update it).
    Each section is a list of rows: { when, what, where, detail }.
+     when    the date, or the short label on the left
+     what    bold first line          where   normal second line
+     detail  smaller grey line below
    ========================================================================== */
 
 window.CV = [
   {
     heading: "Appointments",
     rows: [
-      { when: "2025 &ndash; present", what: "Postdoctoral Fellow",
+      { when: "2025 &ndash; 2027", what: "Postdoctoral Fellow",
         where: "Fujian Institute of Research on the Structure of Matter, Chinese Academy of Sciences, Fuzhou",
         detail: "Copper&ndash;peptide mediated liquid&ndash;liquid phase separation by molecular dynamics; supervised machine learning for materials screening. Host: Prof. Wei Zhuang." },
       { when: "2024 &ndash; 2025", what: "Senior Associate (Subject Matter Expert)",
@@ -33,22 +36,66 @@ window.CV = [
     ]
   },
   {
-    heading: "Fellowships and awards",
+    heading: "Fellowships and scholarships",
     rows: [
       { when: "2027", what: "NAWA Ulam Postdoctoral Fellowship", where: "Polish National Agency for Academic Exchange", detail: "" },
-      { when: "2025", what: "CAS Postdoctoral Fellowship", where: "Chinese Academy of Sciences", detail: "" },
-      { when: "2023", what: "Best Oral Presentation", where: "", detail: "" },
+      { when: "2025 &ndash; 2027", what: "CAS Postdoctoral Fellowship", where: "Chinese Academy of Sciences", detail: "" },
       { when: "2019", what: "University PhD Fellowship", where: "Dr. Harisingh Gour Vishwavidyalaya", detail: "" },
       { when: "2014", what: "DST-INSPIRE Scholarship", where: "Department of Science and Technology, India", detail: "" }
     ]
   },
   {
+    heading: "Awards",
+    rows: [
+      { when: "2023", what: "Best Oral Presentation", where: "", detail: "" }
+    ]
+  },
+  {
+    heading: "Memberships",
+    rows: [
+      { when: "Member", what: "American Chemical Society (ACS)", where: "", detail: "" }
+    ]
+  },
+  {
     heading: "Skills",
     rows: [
-      { when: "Methods", what: "", where: "", detail: "Quantum chemistry, DFT, molecular modelling, molecular dynamics, HPC; atomistic machine learning, inverse molecular design, cheminformatics, bioinformatics, data analytics; basic quantum computing." },
-      { when: "Programming", what: "", where: "", detail: "Python, Bash, Fortran, Linux, LaTeX; TensorFlow and PyTorch (basic)." },
-      { when: "Software", what: "", where: "", detail: "Q-Chem, PySCF, CP2K, LAMMPS, RASPA, pymatgen, RDKit, Discovery Studio, PyMOL, ChimeraX, VESTA, OVITO, ChemCraft, Spartan, GaussView, ChemDraw." },
-      { when: "Languages", what: "", where: "", detail: "Hindi (native), English (advanced), Sanskrit (intermediate), Mandarin Chinese (beginner)." }
+      { when: "Methods", what: "", where: "DFT, MP2, CCSD(T), Molecular Tailoring Approach (MTA), many-body expansion, SAPT, MESP, QTAIM.", detail: "" },
+      { when: "Simulation", what: "", where: "Molecular dynamics, molecular modelling, high-performance computing (HPC).", detail: "" },
+      { when: "Machine learning", what: "", where: "Atomistic machine learning, inverse molecular design, cheminformatics, bioinformatics, data analytics, basic quantum computing; TensorFlow and PyTorch (basic).", detail: "" },
+      { when: "Programming", what: "", where: "Python, Bash, Fortran, Linux, LaTeX.", detail: "" }
+    ]
+  },
+  {
+    heading: "Software",
+    rows: [
+      { when: "Quantum chemistry", what: "", where: "Gaussian 16, Q-Chem, PySCF, CP2K.", detail: "" },
+      { when: "Analysis", what: "", where: "Multiwfn, AIMAll (QTAIM).", detail: "" },
+      { when: "Simulation", what: "", where: "LAMMPS, RASPA.", detail: "" },
+      { when: "Modelling", what: "", where: "pymatgen, RDKit, Discovery Studio, Spartan, ChemDraw.", detail: "" },
+      { when: "Visualisation", what: "", where: "PyMOL, ChimeraX, VESTA, OVITO, ChemCraft, GaussView.", detail: "" }
+    ]
+  },
+  {
+    heading: "Teaching",
+    rows: [
+      { when: "Laboratory", what: "", where: "Undergraduate chemistry laboratory instruction.", detail: "" },
+      { when: "Assignments", what: "", where: "Computational chemistry assignments.", detail: "" },
+      { when: "Mentoring", what: "", where: "Guiding students in scientific computing, data analysis and the interpretation of results.", detail: "" }
+    ]
+  },
+  {
+    heading: "Languages",
+    rows: [
+      { when: "Native", what: "Hindi", where: "", detail: "" },
+      { when: "Advanced", what: "English", where: "", detail: "" },
+      { when: "Intermediate", what: "Sanskrit", where: "", detail: "" },
+      { when: "Beginner", what: "Mandarin Chinese", where: "", detail: "" }
+    ]
+  },
+  {
+    heading: "Interests",
+    rows: [
+      { when: "Outside research", what: "", where: "Reading, travelling, guitar, cricket, cooking and gardening.", detail: "" }
     ]
   }
 ];
