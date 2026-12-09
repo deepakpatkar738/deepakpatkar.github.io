@@ -11,16 +11,46 @@
    ========================================================================== */
 
 var EV = "assets/img/gallery/events/";
+var GL = "assets/img/gallery/";
 
 /* Albums are in chronological order, newest first.
    Captions and order follow the old Google Sites gallery. */
 window.GALLERY = [
   {
+    title: "Fuzhou, China",
+    date: "September &ndash; October 2025",
+    text: "After joining the Fujian Institute of Research on the Structure of Matter, Chinese Academy of Sciences.",
+    photos: [
+      { src: GL + "fuzhou-2025-10-hall-entrance.jpg", caption: "Traditional hall entrance, October 2025" },
+      { src: GL + "fuzhou-2025-09-reception-guests.jpg", caption: "Reception, September 2025" },
+      { src: GL + "fuzhou-2025-09-reception-01.jpg", caption: "Reception, September 2025" },
+      { src: GL + "fuzhou-2025-09-reception-02.jpg", caption: "Reception, September 2025" },
+      { src: GL + "fuzhou-2025-09-gushan-mountain.jpg", caption: "Gushan Mountain, September 2025" },
+      { src: GL + "fuzhou-2025-09-institute-entrance.jpg", caption: "Institute entrance, September 2025" },
+      { src: GL + "fuzhou-2025-09-stone-lion.jpg", caption: "With friends, September 2025" },
+      { src: GL + "fuzhou-friends-01.jpg", caption: "With a friend" },
+      { src: GL + "fuzhou-friends-02.jpg", caption: "With a friend" }
+    ]
+  },
+  {
+    title: "Ahmedabad",
+    date: "July 2024",
+    text: "",
+    photos: [
+      { src: GL + "ahmedabad-2024-07-sail-bridge.jpg", caption: "" },
+      { src: GL + "ahmedabad-2024-07-arch-bridge-01.jpg", caption: "" },
+      { src: GL + "ahmedabad-2024-07-arch-bridge-02.jpg", caption: "" }
+    ]
+  },
+  {
     title: "Scientific meetings",
     date: "",
     text: "",
     photos: [
-      { src: EV + "event-01.jpg", caption: "" }
+      { src: EV + "event-01.jpg", caption: "" },
+      { src: GL + "national-science-day.jpg", caption: "National Science Day" },
+      { src: GL + "seminar-group.jpg", caption: "Seminar group photo" },
+      { src: GL + "conference-group-outdoors.jpg", caption: "Conference group photo" }
     ]
   },
   {
@@ -33,7 +63,9 @@ window.GALLERY = [
       { src: EV + "event-13.jpg", caption: "" },
       { src: EV + "event-14.jpg", caption: "" },
       { src: EV + "event-15.jpg", caption: "" },
-      { src: EV + "event-16.jpg", caption: "" }
+      { src: EV + "event-16.jpg", caption: "" },
+      { src: GL + "convocation-stage-group.jpg", caption: "" },
+      { src: GL + "convocation-turban.jpg", caption: "" }
     ]
   },
   {
@@ -94,7 +126,8 @@ window.GALLERY = [
       { src: EV + "event-23.jpg", caption: "Group photo" },
       { src: EV + "event-24.jpg", caption: "Group photo" },
       { src: EV + "event-25.jpg", caption: "Group photo" },
-      { src: EV + "event-28.jpg", caption: "" }
+      { src: EV + "event-28.jpg", caption: "" },
+      { src: GL + "mmd-lab-lunch.jpg", caption: "Lab lunch" }
     ]
   },
   {
@@ -104,6 +137,26 @@ window.GALLERY = [
     photos: [
       { src: EV + "event-10.jpg", caption: "With Prof. Deepak Chopra, Kausikh and Yogesh during the conference" },
       { src: EV + "event-09.jpg", caption: "Exploring knowledge and ideas at the book fair with friends" }
+    ]
+  },
+  {
+    title: "Sagar",
+    date: "2021",
+    text: "Dr. Harisingh Gour Vishwavidyalaya, Sagar.",
+    photos: [
+      { src: GL + "sagar-2021-09-evening.jpg", caption: "Evening with friends, September 2021" },
+      { src: GL + "sagar-2021-03-banyan-trees.jpg", caption: "Botanical garden, March 2021" },
+      { src: GL + "sagar-2021-03-cycad-garden.jpg", caption: "Botanical garden, March 2021" }
+    ]
+  },
+  {
+    title: "Travels in India",
+    date: "",
+    text: "",
+    photos: [
+      { src: GL + "travel-dwarka-sea.jpg", caption: "Dwarka" },
+      { src: GL + "travel-rock-cut-caves-mumbai.jpg", caption: "Rock-cut caves, Mumbai" },
+      { src: GL + "travel-mini-khajuraho-temple.jpg", caption: "Mini Khajuraho temple" }
     ]
   }
 ];
