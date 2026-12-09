@@ -64,17 +64,27 @@ window.GALLERY = [
     text: "",
     photos: [
       { src: EV + "event-17.jpg", caption: "PhD defence day" },
-      { src: EV + "event-18.jpg", caption: "PhD defence day" }
+      { src: EV + "event-18.jpg", caption: "PhD defence day" },
+      { src: GL + "phd-defence-03.jpg", caption: "PhD defence day" },
+      { src: GL + "phd-defence-04.jpg", caption: "PhD defence day" },
+      { src: GL + "phd-defence-05.jpg", caption: "PhD defence day" },
+      { src: GL + "phd-defence-06.jpg", caption: "PhD defence day" },
+      { src: GL + "phd-defence-07.jpg", caption: "PhD defence day" },
+      { src: GL + "phd-defence-08.jpg", caption: "PhD defence day" },
+      { src: GL + "phd-defence-09.jpg", caption: "PhD defence day" },
+      { src: GL + "phd-defence-10.jpg", caption: "PhD defence day" },
+      { src: GL + "phd-defence-11.jpg", caption: "PhD defence day" }
     ]
   },
   {
-    title: "Thesis submission",
+    title: "Thesis submission and pre-submission seminar",
     date: "",
     text: "",
     photos: [
       { src: EV + "event-19.jpg", caption: "Thesis submission" },
       { src: EV + "event-20.jpg", caption: "Thesis submission" },
-      { src: EV + "event-21.jpg", caption: "Thesis submission" }
+      { src: EV + "event-21.jpg", caption: "Thesis submission" },
+      { src: GL + "pre-submission-seminar.jpg", caption: "Pre-submission seminar, March 2023" }
     ]
   },
   {
@@ -95,7 +105,8 @@ window.GALLERY = [
     photos: [
       { src: EV + "event-22.jpg", caption: "Teaching" },
       { src: GL + "seminar-group.jpg", caption: "Seminar group photo" },
-      { src: GL + "national-science-day.jpg", caption: "National Science Day" }
+      { src: GL + "national-science-day.jpg", caption: "National Science Day" },
+      { src: GL + "teaching-institutional-meeting.jpg", caption: "Institutional meeting" }
     ]
   },
   {
