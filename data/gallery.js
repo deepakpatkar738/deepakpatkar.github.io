@@ -127,16 +127,19 @@ window.GALLERY = [
       { src: EV + "event-24.jpg", caption: "Group photo" },
       { src: EV + "event-25.jpg", caption: "Group photo" },
       { src: EV + "event-28.jpg", caption: "" },
-      { src: GL + "mmd-lab-lunch.jpg", caption: "Lab lunch" }
+      { src: GL + "mmd-lab-lunch.jpg", caption: "Lab lunch" },
+      { src: GL + "travel-mini-khajuraho-temple.jpg", caption: "Khajuraho temple" }
     ]
   },
   {
-    title: "Conferences and friends",
+    title: "Conferences, friends and book fairs",
     date: "",
     text: "",
     photos: [
       { src: EV + "event-10.jpg", caption: "With Prof. Deepak Chopra, Kausikh and Yogesh during the conference" },
-      { src: EV + "event-09.jpg", caption: "Exploring knowledge and ideas at the book fair with friends" }
+      { src: EV + "event-09.jpg", caption: "Exploring knowledge and ideas at the book fair with friends" },
+      { src: GL + "sagar-2021-09-evening.jpg", caption: "Evening with friends, September 2021" },
+      { src: GL + "friends-2021-10-gate.jpg", caption: "With friends, October 2021" }
     ]
   },
   {
@@ -144,7 +147,8 @@ window.GALLERY = [
     date: "2021",
     text: "Dr. Harisingh Gour Vishwavidyalaya, Sagar.",
     photos: [
-      { src: GL + "sagar-2021-09-evening.jpg", caption: "Evening with friends, September 2021" },
+      { src: GL + "sagar-2021-03-garden-pergola.jpg", caption: "Botanical garden, March 2021" },
+      { src: GL + "sagar-2021-03-garden-hedge.jpg", caption: "Botanical garden, March 2021" },
       { src: GL + "sagar-2021-03-banyan-trees.jpg", caption: "Botanical garden, March 2021" },
       { src: GL + "sagar-2021-03-cycad-garden.jpg", caption: "Botanical garden, March 2021" }
     ]
@@ -156,7 +160,8 @@ window.GALLERY = [
     photos: [
       { src: GL + "travel-dwarka-sea.jpg", caption: "Dwarka" },
       { src: GL + "travel-rock-cut-caves-mumbai.jpg", caption: "Rock-cut caves, Mumbai" },
-      { src: GL + "travel-mini-khajuraho-temple.jpg", caption: "Mini Khajuraho temple" }
+      { src: GL + "travel-gateway-of-india-mumbai.jpg", caption: "Gateway of India, Mumbai" },
+      { src: GL + "travel-beach.jpg", caption: "At the beach" }
     ]
   }
 ];
