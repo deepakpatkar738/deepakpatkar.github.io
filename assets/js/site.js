@@ -217,10 +217,6 @@
 
     var cfg = S.sliders || {};
     var recent = PUBS.filter(function (p) { return p.type !== "forthcoming"; }).slice(0, cfg.recentPapers || 8);
-    html += '<section class="section"><h2>Research<a class="more" href="research.html">Read more</a></h2><div class="topics">' +
-      list(P.research).map(function (r, i) {
-        return '<a class="card topic" href="research.html#area-' + (i + 1) + '">' + duo("research/" + r.figure, r.title) + "<span>" + r.short + "</span></a>";
-      }).join("") + "</div></section>";
     html += '<div class="two-col">' +
       '<section class="section"><h2>News</h2>' +
       slider("news", "News", chunk(news, cfg.newsPerSlide || 4).map(function (g) {
