@@ -1,6 +1,5 @@
 /* ==========================================================================
-   NEWS  -  newest first. The home page shows them in a slider
-   (how many per slide: sliders.newsPerSlide in config.js).
+   NEWS  -  newest first. The home page shows them in a box that scrolls.
    date: any text, e.g. "Nov 2026" or "2026".
    ========================================================================== */
 

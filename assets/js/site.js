@@ -16,41 +16,7 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function on(name) { return F[name] === true; }
   function list(a) { return Array.isArray(a) ? a : []; }
-  function chunk(a, n) { var out = []; for (var i = 0; i < a.length; i += n) out.push(a.slice(i, i + n)); return out; }
 
-  /* A slider: the slides scroll sideways (swipe, the arrow buttons, or the left/right keys). */
-  function slider(id, label, slides) {
-    return '<div class="slider" id="' + id + '" data-slider>' +
-      '<div class="slides" tabindex="0" role="region" aria-label="' + esc(label) + '">' +
-      slides.map(function (s, i) { return '<div class="slide" role="group" aria-label="' + (i + 1) + " of " + slides.length + '">' + s + "</div>"; }).join("") + "</div>" +
-      (slides.length > 1 ? '<div class="slider-bar">' +
-        '<button type="button" class="slider-btn" data-dir="-1" aria-label="Previous">&#8249;</button>' +
-        '<span class="slider-status" aria-live="polite"></span>' +
-        '<button type="button" class="slider-btn" data-dir="1" aria-label="Next">&#8250;</button></div>' : "") +
-      "</div>";
-  }
-  function wireSlider(root) {
-    var track = root.querySelector(".slides"), n = track.children.length;
-    var prev = root.querySelector('[data-dir="-1"]'), next = root.querySelector('[data-dir="1"]'), status = root.querySelector(".slider-status");
-    if (!prev) return;
-    var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches, timer;
-    function now() { return Math.round(track.scrollLeft / track.clientWidth); }
-    function update() {
-      var i = now();
-      status.textContent = (i + 1) + " / " + n;
-      prev.disabled = i <= 0; next.disabled = i >= n - 1;
-    }
-    function go(i) { track.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * track.clientWidth, behavior: calm ? "auto" : "smooth" }); }
-    prev.addEventListener("click", function () { go(now() - 1); });
-    next.addEventListener("click", function () { go(now() + 1); });
-    track.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowLeft") { e.preventDefault(); go(now() - 1); }
-      if (e.key === "ArrowRight") { e.preventDefault(); go(now() + 1); }
-    });
-    track.addEventListener("scroll", function () { clearTimeout(timer); timer = setTimeout(update, 60); });
-    window.addEventListener("resize", update);
-    update();
-  }
 
   var ICONS = {
     scholar: '<path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 10a8 8 0 0 1 7.162 3.44L24 9.5 12 0z"/>',
@@ -215,22 +181,18 @@
     if (on("openings") && window.OPENINGS)
       html += '<div class="notice"><p>' + window.OPENINGS.banner + ' <a href="join.html">Details &rarr;</a></p></div>';
 
-    var cfg = S.sliders || {};
-    var recent = PUBS.filter(function (p) { return p.type !== "forthcoming"; }).slice(0, cfg.recentPapers || 8);
+    var recent = PUBS.filter(function (p) { return p.type !== "forthcoming"; }).slice(0, S.recentPapers || 8);
+    function box(label, inner) { return '<div class="scroll-box" tabindex="0" role="region" aria-label="' + label + '">' + inner + "</div>"; }
     html += '<div class="two-col">' +
       '<section class="section"><h2>News</h2>' +
-      slider("news", "News", chunk(news, cfg.newsPerSlide || 4).map(function (g) {
-        return '<ul class="rows compact">' + g.map(function (n) {
-          return '<li><span class="when">' + n.date + "</span><span>" + n.text + "</span></li>";
-        }).join("") + "</ul>";
-      })) + "</section>" +
+      box("News", '<ul class="rows compact">' + news.map(function (n) {
+        return '<li><span class="when">' + n.date + "</span><span>" + n.text + "</span></li>";
+      }).join("") + "</ul>") + "</section>" +
       '<section class="section"><h2>Recent papers<a class="more" href="publications.html">All papers</a></h2>' +
-      slider("papers", "Recent papers", chunk(recent, cfg.papersPerSlide || 2).map(function (g) {
-        return '<ol class="pubs">' + g.map(function (p) { return pubItem(p, { compact: true, thumb: true }); }).join("") + "</ol>";
-      })) + "</section></div>";
+      box("Recent papers", '<ol class="pubs">' + recent.map(function (p) { return pubItem(p, { compact: true, thumb: true }); }).join("") + "</ol>") +
+      "</section></div>";
 
     main.innerHTML = html;
-    main.querySelectorAll("[data-slider]").forEach(wireSlider);
   };
 
   PAGES.publications = function () {

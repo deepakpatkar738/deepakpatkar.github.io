@@ -44,8 +44,8 @@ window.SITE = {
   /* Only used when features.citationStats is true. Copy from Google Scholar. */
   citationStats: { citations: null, hIndex: null, i10: null, updated: "" },
 
-  /* Home page sliders: items per slide, and how many recent papers the slider holds. */
-  sliders: { newsPerSlide: 4, papersPerSlide: 2, recentPapers: 8 },
+  /* Home page: how many papers the "Recent papers" box holds. */
+  recentPapers: 8,
 
   /* Links shown as icons. show: false hides one without deleting it. */
   links: [
