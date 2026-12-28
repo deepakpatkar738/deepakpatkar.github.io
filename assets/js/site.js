@@ -264,7 +264,9 @@
       '<select id="yr" aria-label="Year"><option value="">All years</option>' + years.map(function (y) { return "<option>" + y + "</option>"; }).join("") + "</select>" +
       '<div class="chips" role="group" aria-label="Type">' + types.map(function (t, i) { return '<button class="chip" type="button" data-type="' + t[0] + '" aria-pressed="' + (i === 0) + '">' + t[1] + "</button>"; }).join("") + "</div></div>" +
       '<div id="pub-out"></div>' +
-      (T ? '<section class="section"><h2>Thesis</h2><ul class="rows"><li><span class="when">PhD, ' + T.year + '</span><div><div class="what">' + T.title + '</div><div class="where">' + T.institution + (T.url ? ' &middot; <a href="' + esc(T.url) + '">Shodhganga</a>' : "") + "</div></div></li></ul></section>" : "");
+      (T ? '<div class="year-group wide"><h3>Thesis</h3><div class="pub card pub-card"><figure>' + duo("pubs/" + T.toc, "Graphic for the thesis") + '</figure><div><div class="title">' + T.title + '</div>' +
+        '<div class="venue">PhD thesis, ' + T.institution + ", <b>" + T.year + '</b></div><p class="summary">' + T.summary + '</p>' +
+        (T.url ? '<div class="actions"><a class="tag" href="' + esc(T.url) + '" rel="noopener">Read the thesis</a></div>' : "") + "</div></div></div>" : "");
 
     var state = { q: "", yr: "", type: "all" };
     var out = document.getElementById("pub-out");

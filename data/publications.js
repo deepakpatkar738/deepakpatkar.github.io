@@ -136,5 +136,7 @@ window.THESIS = {
   title: "Quantum chemical studies on the mixed molecular clusters: quantitative estimates of hydrogen bond strength and cooperativity",
   institution: "Dr. Harisingh Gour Vishwavidyalaya, Sagar",
   year: 2024,
-  url: "https://shodhganga.inflibnet.ac.in/handle/10603/585468"
+  url: "https://shodhganga.inflibnet.ac.in/handle/10603/585468",
+  toc: "thesis",
+  summary: "My PhD work asked a simple question: how strong is one hydrogen bond when it sits among many others? I used the Molecular Tailoring Approach to calculate the energy of each bond in small clusters, and how much of it comes from the neighbours. In mixtures, two kinds of molecule compete for the best bonds. The figure shows three of them, with values from the papers of my PhD years."
 };

@@ -16,7 +16,7 @@ function EQ(name, alt) {
   return '<p class="eq"><img src="assets/img/eq/' + name + '.svg" alt="' + (alt || "equation") + '"></p>';
 }
 
-/* graphic of one cluster family: assets/img/blog/toc-<name>.svg and -dark.svg */
+/* a graphic in a post: assets/img/blog/toc-<name>.svg and -dark.svg */
 function FAMILY(name, alt, caption) {
   return '<figure class="family-fig">' + ["", "-dark"].map(function (v) {
     return '<img class="' + (v ? "on-dark" : "on-light") + '" src="assets/img/blog/toc-' + name + v + '.svg" alt="' + alt + '">';
@@ -28,8 +28,9 @@ window.POSTS = [
     date: "2024",
     title: "A century of the hydrogen bond",
     tags: ["history of chemistry", "noncovalent interactions"],
-    image: "assets/img/gallery/hydrogen-bond-model.png",
-    imageCaption: "A small hydrogen-bonded cluster: the dotted lines are hydrogen bonds.",
+    body: [
+      FAMILY("history", "Timeline of the hydrogen bond: 1912 first idea, 1920 water, 1939 Pauling, 1951 alpha-helix, 1953 DNA, 2011 IUPAC definition, today the energy of one bond", "From the first idea in 1912 to the energy of one bond in a water ring (8.5 kcal/mol). Blue dashes are hydrogen bonds.")
+    ],
     summary: "From a footnote about amines in water to the glue of DNA, and the question I worked on in my PhD: how strong is <em>one</em> hydrogen bond inside a network?",
     sections: [
       {
@@ -109,7 +110,7 @@ window.POSTS = [
         heading: "Tailoring a cluster",
         body: [
           "Take the ring of two HF and two NH<sub>3</sub> molecules in the figure, and the bond HB1 between the ammonia M1 and the HF molecule M2. Two smaller clusters are made by deleting one partner at a time: F<sub>1</sub> lacks M1, and F<sub>2</sub> lacks M2. Everything that remains keeps exactly the geometry it had in the full cluster. The part F<sub>1</sub> and F<sub>2</sub> have in common, here the M3&middot;&middot;&middot;M4 pair, is the overlap fragment F<sub>12</sub>.",
-          "<figure class=\"post-scheme\"><img src=\"assets/img/blog/mta-scheme-f2n2.png\" alt=\"Fragmentation of the (HF)2(NH3)2 ring for the hydrogen bond HB1: the parent cluster M at the bottom, fragment F1 (M1 removed) on the left, fragment F2 (M2 removed) on the right, and their overlap F12, the M3-M4 pair, at the top.\"><figcaption>Fragments used for the bond HB1 in the (HF)<sub>2</sub>(NH<sub>3</sub>)<sub>2</sub> ring. Bottom: the parent cluster M. Left: F<sub>1</sub>, with M1 removed. Right: F<sub>2</sub>, with M2 removed. Top: their overlap F<sub>12</sub>.</figcaption></figure>",
+          FAMILY("pieces", "Picture equation: fragment F1 plus fragment F2 minus their overlap F12 minus the full cluster M gives the energy of the bond HB1, 20.1 kcal/mol", "The bond HB1 in the (HF)<sub>2</sub>(NH<sub>3</sub>)<sub>2</sub> ring. Dotted circles mark the molecules that were taken out; the others stay where they were. The signs show how the energies are combined."),
           "HB1 is missing from all three fragments, because M1 and M2 never appear together in any of them, while every other interaction is still present. Adding F<sub>1</sub> and F<sub>2</sub> counts their common part twice, so F<sub>12</sub> is subtracted once. The result is the energy of the cluster without HB1, and its difference from the real cluster is the energy of HB1:",
           EQ("mta", "E_HB(MTA) = [E(F1) + E(F2) - E(F12)] - E(M)"),
           "Only whole molecules are removed, so no covalent bond is broken and nothing has to be capped or re-optimised. A positive value means the bond stabilises the cluster. For HB1 in this ring, at the MP2/aug-cc-pVTZ level, the result is 20.10 kcal/mol."
@@ -118,6 +119,7 @@ window.POSTS = [
       {
         heading: "What cooperativity means in numbers",
         body: [
+          FAMILY("gain", "The bond HB1 alone is worth 15.5 kcal/mol, the network adds 4.6, and in the ring it is worth 20.1", "The same bond without and with its neighbours. MP2/aug-cc-pVTZ."),
           "Cooperativity is the part of a bond&rsquo;s strength that comes from the rest of the network. To measure it, the two partners of the bond are cut out of the cluster as a dimer, keeping their in-cluster geometry, and the dimer&rsquo;s interaction energy is calculated. This is the same bond with all its neighbours taken away:",
           EQ("dimer", "E_HB(Dimer) = E(M1) + E(M2) - E(M1...M2)"),
           "For HB1 this gives 15.46 kcal/mol. The difference between the bond in the cluster and the same bond on its own is the cooperativity contribution:",
@@ -136,6 +138,7 @@ window.POSTS = [
       {
         heading: "Where MTA and MBE meet",
         body: [
+          FAMILY("bodies", "All two-, three- and four-body terms of a four-molecule cluster; one, two and one of them contain both M1 and M2", "All many-body terms of a cluster of four molecules. Each small square is the cluster, with M1 and M2 on top."),
           "If each fragment energy in the MTA formula is written out with the MBE, the terms cancel in a simple pattern. Any many-body term whose molecules do not include both <em>i</em> and <em>j</em> cancels exactly. Any term whose molecules include both survives, once. The MTA bond energy is therefore, exactly:",
           EQ("mta-mbe", "E_HB,ij(MTA) = two-body term ij + every 3-, 4-, ..., n-body term containing both i and j")
         ]
@@ -172,6 +175,7 @@ window.POSTS = [
       {
         heading: "Two kinds of hydrogen bond",
         body: [
+          FAMILY("kinds", "Left: a hydrogen bond between two water molecules. Right: a hydrogen bond inside salicylic acid", "Left: two water molecules. Right: salicylic acid, where the O&ndash;H group reaches the C=O group of the same molecule."),
           "An <strong>intermolecular</strong> hydrogen bond joins two separate molecules. The bond that holds two water molecules together is one, and so are the bonds that link HF and NH<sub>3</sub> molecules into the rings I study.",
           "An <strong>intramolecular</strong> hydrogen bond forms inside a single molecule, when a donor and an acceptor of the same molecule come close enough to close a ring. A familiar example is salicylic acid, where the O&ndash;H group reaches over to the neighbouring C=O group. When such a ring is part of a conjugated system of double bonds, as in the enol form of &beta;-diketones, the bond is especially strong and is called a resonance-assisted hydrogen bond.",
           "Both kinds follow the same definition and leave the same fingerprints: a short H&middot;&middot;&middot;acceptor distance, a shift of the X&ndash;H stretching vibration to lower frequency, and a bond path in the electron density. The difference is in what can be pulled apart."
@@ -193,6 +197,7 @@ window.POSTS = [
       {
         heading: "Inside a molecule: remove groups",
         body: [
+          FAMILY("groups", "Picture equation: benzaldehyde plus phenol minus benzene minus salicylaldehyde gives the energy of the O-H...O bond", "The steps for salicylaldehyde. Dotted circles mark the groups that were taken out. The atoms that remain keep their places."),
           "For an intramolecular bond, MTA removes chemical groups instead of molecules: the donor group (for example the O&ndash;H) and the acceptor group (for example the C=O, or a whole &ndash;CHO). Taking out a group does break covalent bonds, so each cut is closed with a hydrogen atom placed along the original bond direction. Nothing else in the molecule is moved.",
           "The energies of the molecule without the donor group, without the acceptor group, and without both are then combined with the energy of the intact molecule, in the same way as for clusters, to give the strength of that one hydrogen bond.",
           "Cooperativity is found in a different way. If the bond is part of a chain of intramolecular hydrogen bonds, its energy is calculated twice: once in the full molecule, and once in a version where the groups forming the neighbouring hydrogen bonds have been removed. The difference between the two is how much the neighbours strengthen (or weaken) the bond."
