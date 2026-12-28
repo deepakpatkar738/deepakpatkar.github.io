@@ -30,10 +30,5 @@ window.SOFTWARE = [
     name: "MetSiteFinder", logo: "metsitefinder",
     text: "Predicts metal-binding sites and metal&ndash;metal (dinuclear) sites in protein and peptide structures from geometry alone, without a force field, an energy calculation or a trained model. In a check on seven copper proteins it found 16 of the 18 copper positions, all within 0.41 &Aring; of the crystal structure.",
     links: [ { label: "GitHub", url: "https://github.com/deepakpatkar738/MetSiteFinder" } ]
-  },
-  {
-    name: "CuBind",
-    text: "Places Cu(I) or Cu(II) ions into histidine coordination sites of a protein or peptide PDB file: two His for Cu(I), three for Cu(II). The Cu position is a geometric estimate, so the structure should be energy-minimised before MD or QM/MM work.",
-    links: [ { label: "GitHub", url: "https://github.com/deepakpatkar738/CuBind" } ]
   }
 ];
