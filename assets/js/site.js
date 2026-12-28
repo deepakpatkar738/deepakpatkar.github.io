@@ -174,8 +174,8 @@
         acts += '<a class="tag" href="mailto:' + esc(S.email) + "?subject=" + encodeURIComponent("PDF request: " + plain(p.title)) + '">Request PDF</a>';
       acts += '<button class="tag" type="button" data-bib>Cite</button>';
     }
-    var fig = !opts.compact && p.toc;
-    return '<li class="pub' + (fig ? ' card pub-card"><figure>' + duo("pubs/" + p.toc, "Graphic for: " + p.title) + "</figure><div>" : '">') +
+    var fig = (!opts.compact || opts.thumb) && p.toc;
+    return '<li class="pub' + (fig ? (opts.thumb ? ' pub-thumb"><figure>' : ' card pub-card"><figure>') + duo("pubs/" + p.toc, "Graphic for: " + p.title) + "</figure><div>" : '">') +
       '<div class="title">' + p.title + "</div>" +
       '<div class="authors">' + authorsHTML(p.authors) + "</div>" +
       '<div class="venue">' + venue(p) + "</div>" +
@@ -217,6 +217,10 @@
 
     var cfg = S.sliders || {};
     var recent = PUBS.filter(function (p) { return p.type !== "forthcoming"; }).slice(0, cfg.recentPapers || 8);
+    html += '<section class="section"><h2>Research<a class="more" href="research.html">Read more</a></h2><div class="topics">' +
+      list(P.research).map(function (r, i) {
+        return '<a class="card topic" href="research.html#area-' + (i + 1) + '">' + duo("research/" + r.figure, r.title) + "<span>" + r.short + "</span></a>";
+      }).join("") + "</div></section>";
     html += '<div class="two-col">' +
       '<section class="section"><h2>News</h2>' +
       slider("news", "News", chunk(news, cfg.newsPerSlide || 4).map(function (g) {
@@ -226,7 +230,7 @@
       })) + "</section>" +
       '<section class="section"><h2>Recent papers<a class="more" href="publications.html">All papers</a></h2>' +
       slider("papers", "Recent papers", chunk(recent, cfg.papersPerSlide || 2).map(function (g) {
-        return '<ol class="pubs">' + g.map(function (p) { return pubItem(p, { compact: true }); }).join("") + "</ol>";
+        return '<ol class="pubs">' + g.map(function (p) { return pubItem(p, { compact: true, thumb: true }); }).join("") + "</ol>";
       })) + "</section></div>";
 
     main.innerHTML = html;
