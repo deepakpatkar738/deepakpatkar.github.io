@@ -305,13 +305,28 @@
       }).join("");
   };
 
+  /* a picture with a light and a dark version */
+  function duo(name, alt) {
+    return ["", "-dark"].map(function (v) {
+      return '<img class="' + (v ? "on-dark" : "on-light") + '" src="assets/img/software/' + name + v + '.svg" alt="' + esc(alt) + '">';
+    }).join("");
+  }
+
+  function tool(s) {
+    var body = "<h3>" + (s.logo ? duo(s.logo, s.name) : s.name) + "</h3><p>" + s.text + "</p>" +
+      (s.io ? "<dl>" + s.io.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("") + "</dl>" : "") +
+      (s.numbers ? '<div class="numbers">' + s.numbers.map(function (r) { return "<div><b>" + r[0] + "</b><span>" + r[1] + "</span></div>"; }).join("") + "</div>" : "") +
+      '<div class="actions">' + list(s.links).map(function (l) { return '<a class="btn" href="' + esc(l.url) + '" rel="noopener">' + l.label + "</a>"; }).join("") + "</div>";
+    if (!s.figure) return '<article class="card tool">' + body + "</article>";
+    return '<article class="card tool-wide"><div class="tool">' + body + "</div><figure>" + duo(s.figure, s.caption) +
+      "<figcaption>" + s.caption + "</figcaption></figure></article>";
+  }
+
   PAGES.software = function () {
-    main.innerHTML = head("Software", "") +
-      '<div class="grid">' + list(window.SOFTWARE).map(function (s) {
-        return '<article class="card tool"><h3>' + (s.logo ? ['', '-dark'].map(function (v) { return '<img class="' + (v ? "on-dark" : "on-light") + '" src="assets/img/software/' + s.logo + v + '.svg" alt="' + esc(s.name) + '">'; }).join("") : s.name) + "</h3>" +
-          "<p>" + s.text + "</p>" +
-          '<div class="actions">' + list(s.links).map(function (l) { return '<a class="tag" href="' + esc(l.url) + '" rel="noopener">' + l.label + "</a>"; }).join("") + "</div></article>";
-      }).join("") + "</div>";
+    main.innerHTML = head("Software", "") + list(window.SOFTWARE).map(function (g) {
+      var wide = g.items.some(function (s) { return s.figure; });
+      return '<section class="section"><h2>' + g.title + "</h2>" + (wide ? g.items.map(tool).join("") : '<div class="grid">' + g.items.map(tool).join("") + "</div>") + "</section>";
+    }).join("");
   };
 
   PAGES.talks = function () {

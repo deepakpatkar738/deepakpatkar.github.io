@@ -382,10 +382,25 @@ li.open > .toc-row .toc-toggle::before { transform: rotate(45deg); }
 .linklist li { padding: .22rem 0; line-height: 1.4; }
 @media (max-width: 720px) { .linklist { grid-template-columns: 1fr; } }
 
-/* software logos: light and dark versions */
+/* software page */
+body[data-page="software"] .page-head { margin-bottom: 0; }
+body[data-page="software"] .page-head + .section { margin-top: 1.5rem; }
 .tool { display: flex; flex-direction: column; }
 .tool h3 { height: 76px; display: flex; align-items: center; font-size: 1.5rem; }
 .tool h3 img { width: 100%; max-width: 290px; max-height: 76px; object-fit: contain; object-position: left center; }
-.tool .actions { margin-top: auto; }
+.tool p { margin: .5rem 0 1rem; }
+.tool dl { display: grid; grid-template-columns: 3.6rem minmax(0, 1fr); gap: .35rem .5rem; margin: auto 0 1.1rem; padding-top: .8rem; border-top: 1px solid var(--rule); font-size: .88rem; line-height: 1.5; }
+.tool dt { color: var(--ink-3); }
+.tool dd { margin: 0; color: var(--ink); min-height: 3em; }
+.tool .btn { font-size: .85rem; padding: .3rem .8rem; }
+.tool .numbers { display: flex; gap: 2.25rem; margin: .4rem 0 1.4rem; }
+.tool .numbers div { display: flex; flex-direction: column; }
+.tool .numbers b { font-family: var(--serif); font-size: 1.9rem; font-weight: 600; line-height: 1.15; }
+.tool .numbers span { font-size: .85rem; color: var(--ink-3); }
+.tool-wide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; padding: 1.6rem 1.75rem; }
+.tool-wide figure { margin: 0; }
+.tool-wide figure img { width: 100%; height: auto; }
+.tool-wide figcaption { font-size: .85rem; color: var(--ink-3); margin-top: .5rem; line-height: 1.5; }
+@media (max-width: 800px) { .tool-wide { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 1.25rem 1.35rem; } .tool dd { min-height: 0; } }
 .on-dark, [data-theme="dark"] .on-light { display: none; }
 [data-theme="dark"] .on-dark { display: block; }
