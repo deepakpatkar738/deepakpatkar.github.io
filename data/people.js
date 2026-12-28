@@ -3,13 +3,14 @@
    mentors / collaborators: always shown.
    group / alumni: shown only when features.group is true (config.js).
    The photo gallery now lives in gallery.js.
+   line: label on the network when there is no joint paper yet.
    Emails are written as name[at]domain so robots cannot harvest them.
    ========================================================================== */
 
 window.PEOPLE = {
 
   mentors: [
-    { name: "Prof. Wei Zhuang", role: "Postdoctoral advisor", title: "Professor",
+    { name: "Prof. Wei Zhuang", role: "Postdoctoral advisor", title: "Professor", line: "postdoc",
       org: "Fujian Institute of Research on the Structure of Matter, Chinese Academy of Sciences, Fuzhou",
       photo: "assets/img/people/zhuang.jpg",
       links: [ { label: "Group", url: "https://fjirsm.cas.cn/wzhuang/zw_prof_zhuang/" } ],

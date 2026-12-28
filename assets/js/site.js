@@ -295,6 +295,9 @@
       });
     });
     wireBib(out);
+    /* publications.html#q=Name opens with that search */
+    var hq = /^#q=(.+)$/.exec(location.hash);
+    if (hq) { state.q = decodeURIComponent(hq[1]); document.getElementById("q").value = state.q; }
     draw();
   };
 
@@ -344,24 +347,61 @@
   PAGES.talks = function () {
     var T = list(window.TALKS), M = list(window.MEETINGS);
     main.innerHTML = head("Talks", "") +
-      '<section class="section" style="margin-top:0"><h2>Presentations</h2><ul class="rows">' + T.map(function (t) {
-        return '<li><span class="when">' + t.date + '</span><div><div class="what">' + t.title + '</div><div class="where">' + t.event + " &middot; " + t.place + "</div>" +
-          (t.note ? '<div class="detail">' + t.note + "</div>" : "") + "</div></li>";
-      }).join("") + "</ul></section>" +
-      '<section class="section"><h2>Meetings attended</h2><ul class="rows compact">' + M.map(function (m) {
+      '<section class="section" style="margin-top:0"><h2>Presentations</h2>' + T.map(function (t) {
+        return '<article class="card pub-card talk">' + (t.toc ? "<figure>" + duo(t.toc, "Graphic for the talk: " + t.title) + "</figure>" : "") +
+          '<div><div class="talk-date">' + t.date + (t.kind ? " &middot; " + t.kind : "") + '</div><div class="title">' + t.title + "</div>" +
+          '<div class="venue">' + t.event + "<br>" + t.place + "</div>" +
+          (t.text ? '<p class="summary">' + t.text + "</p>" : "") +
+          (t.doi ? '<div class="actions"><a class="tag" href="https://doi.org/' + esc(t.doi) + '" rel="noopener">Related paper</a></div>' : "") + "</div></article>";
+      }).join("") + "</section>" +
+      '<section class="section"><h2>Meetings attended</h2><ul class="meetings" style="--half:' + Math.ceil(M.length / 2) + '">' + M.map(function (m) {
         return '<li><span class="when">' + m.date + "</span><div>" + m.name + '<div class="small muted">' + m.place + "</div></div></li>";
       }).join("") + "</ul></section>";
   };
 
+  /* papers written together, counted from publications.js */
+  function surname(p) { return plain(p.name).split(" ").pop(); }
+  function together(p) {
+    return PUBS.filter(function (q) { return !q.published && String(q.authors).split(";").some(function (a) { return a.trim().indexOf(surname(p) + ",") === 0; }); }).length;
+  }
+  function papers(n) { return n + (n === 1 ? " paper" : " papers"); }
   function personCard(p) {
     var initials = plain(p.name).replace(/^(Prof|Dr)\.?\s+/i, "").split(/\s+/).map(function (w) { return w[0]; }).join("").slice(0, 2);
-    return '<article class="card person">' +
-      (p.photo ? '<img src="' + esc(p.photo) + '" alt="" loading="lazy">' : '<div class="ph">' + initials + "</div>") +
+    var n = together(p);
+    return '<article class="card person" id="' + surname(p).toLowerCase() + '">' +
+      (p.photo ? '<img src="' + esc(p.photo) + '" alt="' + esc(p.name) + '" loading="lazy">' : '<div class="ph">' + initials + "</div>") +
       "<div>" + (p.role ? '<div class="role">' + p.role + "</div>" : "") +
       "<h3>" + p.name + "</h3>" +
       '<div class="org">' + [p.title, p.org].filter(Boolean).join("<br>") + "</div>" +
+      (n ? '<a class="joint" href="publications.html#q=' + encodeURIComponent(surname(p)) + '">' + papers(n) + " together</a>" : "") +
       '<div class="plinks">' + list(p.links).map(function (l) { return '<a href="' + esc(l.url) + '" rel="noopener">' + l.label + "</a>"; }).join("") + "</div>" +
       (p.email ? '<div class="mail">' + esc(p.email) + "</div>" : "") + "</div></article>";
+  }
+  /* the network on top of the People page: supervisors left and right,
+     collaborators above and below; a thicker line means more joint papers */
+  function network(P) {
+    var S2 = list(P.mentors), C = list(P.collaborators), cx = 450, cy = 222, nodes = [];
+    if (S2[1]) nodes.push([S2[1], 800, cy, 46]);
+    if (S2[0]) nodes.push([S2[0], 100, cy, 46]);
+    var up = C.slice(0, Math.floor(C.length / 2)), low = C.slice(up.length);
+    up.forEach(function (p, i) { nodes.push([p, up.length === 1 ? cx : 250 + i * 400 / (up.length - 1), 72, 40]); });
+    low.forEach(function (p, i) { nodes.push([p, low.length === 1 ? cx : 200 + i * 500 / (low.length - 1), 382, 40]); });
+    function face(src, x, y, r, id) {
+      return '<clipPath id="' + id + '"><circle cx="' + x + '" cy="' + y + '" r="' + r + '"/></clipPath>' +
+        '<image href="' + esc(src) + '" x="' + (x - r) + '" y="' + (y - r) + '" width="' + 2 * r + '" height="' + 2 * r + '" preserveAspectRatio="xMidYMin slice" clip-path="url(#' + id + ')"/>' +
+        '<circle class="ring" cx="' + x + '" cy="' + y + '" r="' + r + '"/>';
+    }
+    var lines = "", faces = "";
+    nodes.forEach(function (d, i) {
+      var p = d[0], x = d[1], y = d[2], r = d[3], n = together(p), k = 0.5;
+      var mx = cx + (x - cx) * k, my = cy + (y - cy) * k;
+      lines += '<line x1="' + cx + '" y1="' + cy + '" x2="' + x + '" y2="' + y + '" stroke-width="' + (2 + n * 0.6) + '"/>' +
+        (n || p.line ? '<rect class="pill" x="' + (mx - 38) + '" y="' + (my - 13) + '" width="76" height="26" rx="13"/><text class="count" x="' + mx + '" y="' + (my + 5) + '">' + (n ? papers(n) : p.line) + "</text>" : "");
+      faces += '<a href="#' + surname(p).toLowerCase() + '"><title>' + esc(p.name) + "</title>" + face(p.photo, x, y, r, "f" + i) +
+        '<text x="' + x + '" y="' + (y < cy ? y - r - 11 : y + r + 20) + '">' + p.name + "</text></a>";
+    });
+    return '<figure class="card network"><svg viewBox="0 0 900 452" role="img" aria-label="People I work with and the number of papers written together"><g class="links">' + lines + "</g>" +
+      faces + face("assets/img/portrait.jpg", cx, cy, 56, "me") + "</svg><figcaption>Lines show papers written together. A thicker line means more papers.</figcaption></figure>";
   }
 
   PAGES.people = function () {
@@ -372,8 +412,9 @@
         (list(P.group).length ? '<div class="grid people-grid">' + P.group.map(personCard).join("") + "</div>" : '<p class="muted">No members listed yet.</p>') + "</section>";
       if (list(P.alumni).length) html += '<section class="section"><h2>Alumni</h2><div class="grid people-grid">' + P.alumni.map(personCard).join("") + "</div></section>";
     }
-    html += '<section class="section"' + (on("group") ? "" : ' style="margin-top:0"') + '><h2>Supervisors</h2><div class="grid people-grid">' + list(P.mentors).map(personCard).join("") + "</div></section>" +
-      '<section class="section"><h2>Collaborators</h2><div class="grid people-grid">' + list(P.collaborators).map(personCard).join("") + "</div></section>";
+    html += network(P);
+    html += '<section class="section"><h2>Supervisors</h2><div class="grid people-grid">' + list(P.mentors).map(personCard).join("") + "</div></section>" +
+      '<section class="section"><h2>Collaborators</h2><div class="team">' + list(P.collaborators).map(personCard).join("") + "</div></section>";
     main.innerHTML = html;
   };
 

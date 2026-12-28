@@ -448,3 +448,39 @@ body[data-page="research"] .section { scroll-margin-top: 4.5rem; }
   .pub-card { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1.2rem 1.25rem; }
   .pub-card figure { max-width: 22rem; width: 100%; margin: 0 auto; }
 }
+
+/* talks page */
+.talk-date { font-size: .88rem; color: var(--accent); margin-bottom: .2rem; }
+.talk .title { font-weight: 600; color: var(--ink); line-height: 1.45; }
+.talk .venue { margin-top: .3rem; font-size: .94rem; color: var(--ink-2); }
+.meetings { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--half), auto); grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; }
+.meetings li { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: .75rem; padding: .7rem 0; border-bottom: 1px solid var(--rule); }
+.meetings .when { color: var(--accent); font-size: .92rem; }
+
+/* people page */
+.network { margin: 0; padding: 1.5rem 1.5rem 1rem; }
+.network svg { display: block; width: 100%; height: auto; }
+.network line { stroke: #1F5AA6; stroke-dasharray: 9 7; }
+.network .ring { fill: none; stroke: var(--rule); stroke-width: 2; }
+.network a:hover .ring { stroke: var(--accent); stroke-width: 3; }
+.network text { text-anchor: middle; font-size: 15px; font-weight: 600; fill: var(--ink); }
+.network .pill { fill: var(--surface); stroke: var(--rule); }
+.network .count { font-size: 13.5px; fill: #1F5AA6; }
+[data-theme="dark"] .network line { stroke: #5C9CE6; }
+[data-theme="dark"] .network .count { fill: #5C9CE6; }
+.network figcaption { text-align: center; font-size: .85rem; color: var(--ink-3); margin-top: .6rem; }
+.person { scroll-margin-top: 5rem; }
+.person .joint { display: inline-block; font-size: .85rem; font-weight: 600; margin-bottom: .3rem; }
+.team { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; }
+.team .person { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .9rem; flex: 0 0 calc((100% - 2.5rem) / 3); padding: 1.5rem 1.25rem; }
+.team .person img, .team .person .ph { width: 120px; height: 120px; border-radius: 50%; }
+.team .plinks { justify-content: center; }
+@media (max-width: 800px) {
+  .meetings { display: block; }
+  .team .person { flex-basis: calc((100% - 1.25rem) / 2); }
+}
+@media (max-width: 640px) {
+  .network { display: none; }
+  .network + .section { margin-top: 0; }
+  .team .person { flex-basis: 100%; }
+}
