@@ -195,7 +195,7 @@ window.POSTS = [
         heading: "Why the difference matters",
         body: [
           "Many molecules of real interest, including sugars, drug molecules and natural products, hold their shape through intramolecular hydrogen bonds. Being able to measure each one separately shows which bonds really hold a molecule in its shape and which only look important.",
-          "I have written two small programs that automate these calculations with Gaussian: <a href=\"software.html\">iHBEQuant</a> for hydrogen bonds between molecules in clusters, and <a href=\"software.html\">IntraHB</a> for hydrogen bonds inside a molecule. Both are open on GitHub."
+          "I have written two small programs that automate these calculations with Gaussian: <a href=\"software.html\">iHBEQuant</a> for hydrogen bonds between molecules in clusters, and <a href=\"software.html\">IntraHBQ</a> for hydrogen bonds inside a molecule. Both are open on GitHub."
         ]
       }
     ],

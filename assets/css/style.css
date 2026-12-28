@@ -381,3 +381,11 @@ li.open > .toc-row .toc-toggle::before { transform: rotate(45deg); }
 .linklist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2rem; row-gap: .1rem; }
 .linklist li { padding: .22rem 0; line-height: 1.4; }
 @media (max-width: 720px) { .linklist { grid-template-columns: 1fr; } }
+
+/* software logos: light and dark versions */
+.tool { display: flex; flex-direction: column; }
+.tool h3 { height: 76px; display: flex; align-items: center; font-size: 1.5rem; }
+.tool h3 img { width: 100%; max-width: 290px; max-height: 76px; object-fit: contain; object-position: left center; }
+.tool .actions { margin-top: auto; }
+.on-dark, [data-theme="dark"] .on-light { display: none; }
+[data-theme="dark"] .on-dark { display: block; }

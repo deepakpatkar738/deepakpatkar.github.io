@@ -308,7 +308,7 @@
   PAGES.software = function () {
     main.innerHTML = head("Software", "") +
       '<div class="grid">' + list(window.SOFTWARE).map(function (s) {
-        return '<article class="card"><h3>' + s.name + "</h3>" +
+        return '<article class="card tool"><h3>' + (s.logo ? ['', '-dark'].map(function (v) { return '<img class="' + (v ? "on-dark" : "on-light") + '" src="assets/img/software/' + s.logo + v + '.svg" alt="' + esc(s.name) + '">'; }).join("") : s.name) + "</h3>" +
           "<p>" + s.text + "</p>" +
           '<div class="actions">' + list(s.links).map(function (l) { return '<a class="tag" href="' + esc(l.url) + '" rel="noopener">' + l.label + "</a>"; }).join("") + "</div></article>";
       }).join("") + "</div>";
