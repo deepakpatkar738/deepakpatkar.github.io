@@ -33,14 +33,6 @@ window.PUBLICATIONS = [
     summary: "Ammonia and H<sub>2</sub>S are both poor donors, so their clusters branch easily. In 20 clusters, the S&ndash;H&middot;&middot;&middot;N bond is nearly always the strongest, up to 7.5 kcal/mol. The network gives 33% of the bond energy in a simple ring of four molecules, but only 11% in a crowded, branched cluster of seven."
   },
   {
-    title: "Quantitative examination of C&ndash;H&middot;&middot;&middot;F contacts in 2,2,2-trifluoroacetophenone: unravelling substitution effects on interaction strength",
-    authors: "Patkar, D.; Deshmukh, M. M.; Chopra, D.",
-    journal: "Chem. Commun.", year: 2026, volume: "", pages: "",
-    doi: "", type: "forthcoming", tags: ["mta"],
-    toc: "trifluoroacetophenone",
-    summary: "Fluorine bound to carbon is a weak partner for a hydrogen atom, and the strength of a single C&ndash;H&middot;&middot;&middot;F contact is hard to pin down. This paper puts numbers on these contacts in 2,2,2-trifluoroacetophenone and looks at how substituents change them. The figure is a sketch."
-  },
-  {
     title: "HF&middot;&middot;&middot;H<sub>2</sub>S hydrogen-bonded clusters as a model for probing subtle cooperative effects",
     authors: "Patkar, D.",
     journal: "ChemRxiv", year: 2026, volume: "", pages: "",
