@@ -294,31 +294,39 @@
     draw();
   };
 
+  /* a picture with a light and a dark version */
+  function duo(path, alt) {
+    return ["", "-dark"].map(function (v) {
+      return '<img class="' + (v ? "on-dark" : "on-light") + '" src="assets/img/' + path + v + '.svg" alt="' + esc(plain(alt)) + '">';
+    }).join("");
+  }
+  function deflist(rows) {
+    return rows ? "<dl>" + rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("") + "</dl>" : "";
+  }
+
   PAGES.research = function () {
     var R = list((window.PROFILE || {}).research);
     main.innerHTML = head("Research", "") +
-      R.map(function (r) {
-        return '<article class="theme' + (r.image ? '' : ' no-img') + '"><div>' +
-          "<h2>" + r.title + "</h2>" + (r.period ? '<div class="period">' + r.period + "</div>" : "") +
-          "<p>" + r.text + "</p>" +
-          "</div>" + (r.image ? '<figure><img src="' + esc(r.image) + '" alt=""></figure>' : "") + "</article>";
+      '<nav class="areas" aria-label="Research areas">' + R.map(function (r, i) {
+        return '<a href="#area-' + (i + 1) + '">' + r.short + "</a>";
+      }).join("") + "</nav>" +
+      R.map(function (r, i) {
+        return '<section class="section" id="area-' + (i + 1) + '"><h2>' + r.title + '<span class="more muted">' + r.period + "</span></h2>" +
+          '<article class="card area"><figure>' + duo("research/" + r.figure, r.caption) + "<figcaption>" + r.caption + "</figcaption></figure>" +
+          "<div><p>" + r.text + "</p>" + deflist(r.rows) + "</div></article></section>";
       }).join("");
+    /* the page is drawn after loading, so a link such as research.html#area-3 is followed here */
+    var t = /^#area-\d+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+    if (t) t.scrollIntoView();
   };
 
-  /* a picture with a light and a dark version */
-  function duo(name, alt) {
-    return ["", "-dark"].map(function (v) {
-      return '<img class="' + (v ? "on-dark" : "on-light") + '" src="assets/img/software/' + name + v + '.svg" alt="' + esc(alt) + '">';
-    }).join("");
-  }
-
   function tool(s) {
-    var body = "<h3>" + (s.logo ? duo(s.logo, s.name) : s.name) + "</h3><p>" + s.text + "</p>" +
-      (s.io ? "<dl>" + s.io.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("") + "</dl>" : "") +
+    var body = "<h3>" + (s.logo ? duo("software/" + s.logo, s.name) : s.name) + "</h3><p>" + s.text + "</p>" +
+      deflist(s.io) +
       (s.numbers ? '<div class="numbers">' + s.numbers.map(function (r) { return "<div><b>" + r[0] + "</b><span>" + r[1] + "</span></div>"; }).join("") + "</div>" : "") +
       '<div class="actions">' + list(s.links).map(function (l) { return '<a class="btn" href="' + esc(l.url) + '" rel="noopener">' + l.label + "</a>"; }).join("") + "</div>";
     if (!s.figure) return '<article class="card tool">' + body + "</article>";
-    return '<article class="card tool-wide"><div class="tool">' + body + "</div><figure>" + duo(s.figure, s.caption) +
+    return '<article class="card tool-wide"><div class="tool">' + body + "</div><figure>" + duo("software/" + s.figure, s.caption) +
       "<figcaption>" + s.caption + "</figcaption></figure></article>";
   }
 

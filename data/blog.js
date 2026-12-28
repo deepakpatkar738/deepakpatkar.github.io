@@ -16,6 +16,13 @@ function EQ(name, alt) {
   return '<p class="eq"><img src="assets/img/eq/' + name + '.svg" alt="' + (alt || "equation") + '"></p>';
 }
 
+/* graphic of one cluster family: assets/img/blog/toc-<name>.svg and -dark.svg */
+function FAMILY(name, alt, caption) {
+  return '<figure class="family-fig">' + ["", "-dark"].map(function (v) {
+    return '<img class="' + (v ? "on-dark" : "on-light") + '" src="assets/img/blog/toc-' + name + v + '.svg" alt="' + alt + '">';
+  }).join("") + "<figcaption>" + caption + "</figcaption></figure>";
+}
+
 window.POSTS = [
   {
     date: "2024",
@@ -222,24 +229,28 @@ window.POSTS = [
       {
         heading: "Hydrogen fluoride",
         body: [
+          FAMILY("hf", "Ring of four hydrogen fluoride molecules with the energy of each hydrogen bond", "The ring (HF)<sub>4</sub>: energy of each bond, and what one bond is worth as a separate pair. More than half of each bond comes from the network."),
           "In linear (HF)<sub>n</sub> chains, each F&ndash;H&middot;&middot;&middot;F bond is worth 6.2 to 9.5 kcal/mol; in rings, 7.9 to 11.4 kcal/mol. Yet the same pairs cut out as dimers lie in a narrow range of only 4.4 to 5.2 kcal/mol. The cooperativity contribution is 1.0 to 4.8 kcal/mol in chains and 3.2 to 6.9 kcal/mol in rings; for n &ge; 5 it makes up 50 to 62% of each bond. The strength of HF clusters is mostly cooperativity."
         ]
       },
       {
         heading: "Water",
         body: [
+          FAMILY("water", "Ring of four water molecules with the energy of each hydrogen bond", "The ring (H<sub>2</sub>O)<sub>4</sub>: energy of each bond, and what one bond is worth as a separate pair. The network adds 3.6 kcal/mol to each bond."),
           "Water clusters were the first test of the method in our group. The O&ndash;H&middot;&middot;&middot;O bonds range from 0.3 to 11.6 kcal/mol, a far wider spread than in HF, partly because water forms three-dimensional cages and prisms in which some bonds are strained and weak while others are strong. Cooperativity spans &minus;1.2 to 7.0 kcal/mol, so some bonds are weakened by their neighbours (anti-cooperativity) while others are strongly reinforced."
         ]
       },
       {
         heading: "Ammonia",
         body: [
+          FAMILY("ammonia", "Ring of four ammonia molecules with the energy of each hydrogen bond", "The ring (NH<sub>3</sub>)<sub>4</sub>: energy of each bond, and what one bond is worth as a separate pair. The network adds 1.4 kcal/mol to each bond."),
           "Ammonia forms much weaker networks. The N&ndash;H&middot;&middot;&middot;N bonds lie between 0.65 and 5.54 kcal/mol, with cooperativity contributions of at most about 1.9 kcal/mol. With only one lone pair per molecule, each nitrogen can accept just one hydrogen bond, and the cooperative reinforcement is much weaker than in water or HF."
         ]
       },
       {
         heading: "Hydrogen sulfide",
         body: [
+          FAMILY("h2s", "Ring of four hydrogen sulfide molecules with the energy of each hydrogen bond", "The ring (H<sub>2</sub>S)<sub>4</sub>: energy of each bond, and what one bond is worth as a separate pair. The network adds only 0.5 kcal/mol to each bond."),
           "H<sub>2</sub>S is the weakest of the four. In the pure (H<sub>2</sub>S)<sub>n</sub> clusters of three to eight molecules, each S&ndash;H&middot;&middot;&middot;S bond is worth only 1.68 to 3.00 kcal/mol, and the value changes little as the cluster grows. The network adds almost nothing: the cooperativity contribution lies between &minus;0.03 and 0.90 kcal/mol per bond and makes up less than a quarter of the total (16 to 22%). A few bonds are even slightly weakened by their neighbours. In water the same quantity reaches 7.0 kcal/mol. This weak cooperativity is one likely reason why the hydrogen bonds in H<sub>2</sub>S clusters stay so much weaker than those in water."
         ]
       },
@@ -275,38 +286,44 @@ window.POSTS = [
       {
         heading: "HF and water",
         body: [
+          FAMILY("hf-water", "Mixed ring of hydrogen fluoride and water molecules with the energy of each hydrogen bond", "(HF)<sub>2</sub>(H<sub>2</sub>O)<sub>2</sub>: bond energies in one ring, and the range of each bond type over all clusters studied."),
           "In (HF)<sub>m</sub>(H<sub>2</sub>O)<sub>n</sub> rings, the bonds with HF as donor are by far the strongest: F&ndash;H&middot;&middot;&middot;O at 8.3 to 21.6 kcal/mol and F&ndash;H&middot;&middot;&middot;F at 7.1 to 14.7 kcal/mol. When water donates, the bonds are moderate: O&ndash;H&middot;&middot;&middot;O at 3.3 to 11.2 and O&ndash;H&middot;&middot;&middot;F, the weakest, at 1.9 to 10.0 kcal/mol. Cooperativity supplies 10 to 61% of the F&ndash;H&middot;&middot;&middot;O energies and 35 to 74% of the F&ndash;H&middot;&middot;&middot;F energies."
         ]
       },
       {
         heading: "Methanol and water",
         body: [
+          FAMILY("methanol-water", "Mixed ring of methanol and water molecules with the energy of each hydrogen bond", "(CH<sub>3</sub>OH)<sub>2</sub>(H<sub>2</sub>O)<sub>2</sub>: bond energies in one ring, and the range of each bond type over all clusters studied. M is methanol, W is water."),
           "In methanol&ndash;water clusters the strongest bond is methanol donating to water (6.9 to 12.4 kcal/mol), then methanol to methanol (6.5 to 11.6), with water&ndash;water (0.2 to 10.9) and water-to-methanol (0.3 to 10.3) the weakest. This in-cluster order differs from the order of the isolated dimers. The reason is that cooperative and anti-cooperative contributions, ranging from about &minus;1.2 to 8.6 kcal/mol, reshuffle the ranking. Without them, the energetic order of these bonds would come out wrong."
         ]
       },
       {
         heading: "Ammonia and water",
         body: [
+          FAMILY("ammonia-water", "Mixed ring of ammonia and water molecules with the energy of each hydrogen bond", "(NH<sub>3</sub>)<sub>3</sub>(H<sub>2</sub>O): bond energies in one ring, and the range of each bond type over all clusters studied."),
           "In (NH<sub>3</sub>)<sub>m</sub>(H<sub>2</sub>O)<sub>n</sub> clusters, water donating to ammonia (O&ndash;H&middot;&middot;&middot;N, up to 12.49 kcal/mol) beats water donating to water (O&ndash;H&middot;&middot;&middot;O, 3.97 to 9.30). The bonds in which ammonia donates (N&ndash;H&middot;&middot;&middot;N and N&ndash;H&middot;&middot;&middot;O) are the weakest, at most about 5.6 kcal/mol. The O&ndash;H of water is the better donor, and the O&ndash;H&middot;&middot;&middot;N bond wins for two reasons: it is intrinsically stronger as a dimer, and it gains more from cooperativity."
         ]
       },
       {
         heading: "Water and hydrogen sulfide",
         body: [
+          FAMILY("water-h2s", "Mixed ring of water and hydrogen sulfide molecules with the energy of each hydrogen bond", "(H<sub>2</sub>O)<sub>2</sub>(H<sub>2</sub>S)<sub>2</sub>: bond energies in one ring, and the mean of each bond type over all clusters studied."),
           "Across the 268 hydrogen bonds of the pure and mixed H<sub>2</sub>S and H<sub>2</sub>O&ndash;H<sub>2</sub>S clusters (three to eight molecules), the four bond types rank O&ndash;H&middot;&middot;&middot;O (mean 7.08 kcal/mol) &gt; S&ndash;H&middot;&middot;&middot;O (4.02) &gt; O&ndash;H&middot;&middot;&middot;S (3.55) &gt; S&ndash;H&middot;&middot;&middot;S (2.27). The acceptor decides first and the donor second: a bond accepted by oxygen is stronger than one accepted by sulfur, and within each pair an O&ndash;H donor beats an S&ndash;H donor.",
-          "Cut out as dimers, O&ndash;H&middot;&middot;&middot;S and S&ndash;H&middot;&middot;&middot;O are almost equally strong (2.66 and 2.59 kcal/mol), so it is the network that pulls them apart: oxygen acceptors gain 2.8 to 3.3 times more cooperative energy than sulfur acceptors that bind the same donor. Overall the network supplies 29% of the bond energy. The average bond is also stronger in the mixed clusters (4.14 kcal/mol) than in pure H<sub>2</sub>S (2.35), and the network supplies 30% of it against 18%.",
-          "Two features of the network explain most of this. The first is water content: the summed cooperative energy of a cluster follows its number of water molecules closely (correlation 0.98) and its size much less (0.54), although composition, size and shape change together in these clusters and the data cannot fully separate them. The second is branching. A bond whose donor and acceptor molecules take part in no other bond of the same role gains 1.94 kcal/mol from the network, while a bond branched on both sides gains only 0.40 kcal/mol. Of the 268 bonds, 35 are anti-cooperative, weaker than their own dimer, and 34 of them are branched on both sides."
+          "Cut out as dimers, O&ndash;H&middot;&middot;&middot;S and S&ndash;H&middot;&middot;&middot;O are almost equally strong (2.66 and 2.59 kcal/mol), so it is the network that pulls them apart: for the same donor, the cooperative part is about three times larger (2.8 to 3.3) when oxygen accepts than when sulfur does. Overall the network supplies 29% of the bond energy. The average bond is also stronger in the mixed clusters (4.14 kcal/mol) than in pure H<sub>2</sub>S (2.35), and the network supplies 30% of it against 18%.",
+          "Two features of the network explain most of this. The first is water content: adding up the cooperative parts in a cluster gives a total that rises almost in step with the count of water molecules (correlation 0.98), and far less with the total number of molecules (0.54). Composition, size and shape change together here, so I cannot fully separate them. The second is branching. If the donor molecule gives only this bond and the acceptor molecule takes only this one, the bond gains 1.94 kcal/mol on average. If both molecules are also busy elsewhere in the same role, the gain drops to 0.40 kcal/mol. Of the 268 bonds, 35 are anti-cooperative, weaker than their own dimer, and 34 of them are branched on both sides."
         ]
       },
       {
         heading: "HF and ammonia",
         body: [
+          FAMILY("hf-ammonia", "Mixed ring of hydrogen fluoride and ammonia molecules with the energy of each hydrogen bond", "(HF)<sub>2</sub>(NH<sub>3</sub>)<sub>2</sub>: bond energies in one ring, and the mean of each bond type over all clusters studied."),
           "Across 66 bonds in twelve (HF)<sub>m</sub>(NH<sub>3</sub>)<sub>n</sub> rings, the hierarchy is unambiguous: F&ndash;H&middot;&middot;&middot;N (mean 22.7 kcal/mol) &gt; F&ndash;H&middot;&middot;&middot;F (12.1) &gt; N&ndash;H&middot;&middot;&middot;F &asymp; N&ndash;H&middot;&middot;&middot;N (both 4.7). Strength and cooperative enhancement are inverted, though: cooperativity is 27.5% of the F&ndash;H&middot;&middot;&middot;N energy but 68% for N&ndash;H&middot;&middot;&middot;F. Twelve bonds are weak as dimers (below 4 kcal/mol) yet exceed 6 kcal/mol in the cluster, which I call the cooperativity-amplified bond effect. The electron density at the bond critical point tracks the MTA energy closely (R<sup>2</sup> = 0.97)."
         ]
       },
       {
         heading: "HF and hydrogen sulfide",
         body: [
+          FAMILY("hf-h2s", "Mixed ring of hydrogen fluoride and hydrogen sulfide molecules with the energy of each hydrogen bond", "(HF)<sub>2</sub>(H<sub>2</sub>S)<sub>2</sub>: bond energies in one ring, and the mean of each bond type over all clusters studied."),
           "In 126 bonds across twenty (HF)<sub>m</sub>(H<sub>2</sub>S)<sub>n</sub> clusters, the mean energies are F&ndash;H&middot;&middot;&middot;F 9.03, F&ndash;H&middot;&middot;&middot;S 8.47, S&ndash;H&middot;&middot;&middot;F 2.57 and S&ndash;H&middot;&middot;&middot;S 2.45 kcal/mol. The cooperative part averages 2.11 kcal/mol per bond and is positive for nearly all of them. It depends more on HF content than on cluster size. This work is a preprint and has not yet been peer reviewed."
         ]
       },
