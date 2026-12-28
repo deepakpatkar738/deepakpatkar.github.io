@@ -140,8 +140,8 @@
         acts += '<a class="tag" href="mailto:' + esc(S.email) + "?subject=" + encodeURIComponent("PDF request: " + plain(p.title)) + '">Request PDF</a>';
       acts += '<button class="tag" type="button" data-bib>Cite</button>';
     }
-    var fig = (!opts.compact || opts.thumb) && p.toc;
-    return '<li class="pub' + (fig ? (opts.thumb ? ' pub-thumb"><figure>' : ' card pub-card"><figure>') + duo("pubs/" + p.toc, "Graphic for: " + p.title) + "</figure><div>" : '">') +
+    var fig = !opts.compact && p.toc;
+    return '<li class="pub' + (fig ? ' card pub-card"><figure>' + duo("pubs/" + p.toc, "Graphic for: " + p.title) + "</figure><div>" : '">') +
       '<div class="title">' + p.title + "</div>" +
       '<div class="authors">' + authorsHTML(p.authors) + "</div>" +
       '<div class="venue">' + venue(p) + "</div>" +
@@ -189,7 +189,7 @@
         return '<li><span class="when">' + n.date + "</span><span>" + n.text + "</span></li>";
       }).join("") + "</ul>") + "</section>" +
       '<section class="section"><h2>Recent papers<a class="more" href="publications.html">All papers</a></h2>' +
-      box("Recent papers", '<ol class="pubs">' + recent.map(function (p) { return pubItem(p, { compact: true, thumb: true }); }).join("") + "</ol>") +
+      box("Recent papers", '<ol class="pubs">' + recent.map(function (p) { return pubItem(p, { compact: true }); }).join("") + "</ol>") +
       "</section></div>";
 
     main.innerHTML = html;
