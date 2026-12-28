@@ -174,13 +174,15 @@
         acts += '<a class="tag" href="mailto:' + esc(S.email) + "?subject=" + encodeURIComponent("PDF request: " + plain(p.title)) + '">Request PDF</a>';
       acts += '<button class="tag" type="button" data-bib>Cite</button>';
     }
-    return '<li class="pub">' +
+    var fig = !opts.compact && p.toc;
+    return '<li class="pub' + (fig ? ' card pub-card"><figure>' + duo("pubs/" + p.toc, "Graphic for: " + p.title) + "</figure><div>" : '">') +
       '<div class="title">' + p.title + "</div>" +
       '<div class="authors">' + authorsHTML(p.authors) + "</div>" +
       '<div class="venue">' + venue(p) + "</div>" +
       (p.note && !opts.compact ? '<div class="note">' + p.note + "</div>" : "") +
+      (p.summary && !opts.compact ? '<p class="summary">' + p.summary + "</p>" : "") +
       '<div class="actions">' + flags + acts + "</div>" +
-      (opts.compact ? "" : '<pre class="bib">' + esc(bibtex(p)) + "</pre>") + "</li>";
+      (opts.compact ? "" : '<pre class="bib">' + esc(bibtex(p)) + "</pre>") + (fig ? "</div>" : "") + "</li>";
   }
   function wireBib(root) {
     root.addEventListener("click", function (e) {
@@ -271,13 +273,13 @@
       var rows = PUBS.filter(function (p) {
         if (state.type !== "all" && p.type !== state.type) return false;
         if (state.yr && String(p.year) !== state.yr) return false;
-        if (q && (plain(p.title) + " " + p.authors + " " + plain(p.journal) + " " + p.year).toLowerCase().indexOf(q) < 0) return false;
+        if (q && (plain(p.title) + " " + plain(p.summary) + " " + p.authors + " " + plain(p.journal) + " " + p.year).toLowerCase().indexOf(q) < 0) return false;
         return true;
       });
       if (!rows.length) { out.innerHTML = '<p class="empty">No matching publications.</p>'; return; }
       var html = "", cur = null;
       rows.forEach(function (p) {
-        if (p.year !== cur) { if (cur !== null) html += "</ol></div>"; cur = p.year; html += '<div class="year-group"><h3>' + p.year + '</h3><ol class="pubs">'; }
+        if (p.year !== cur) { if (cur !== null) html += "</ol></div>"; cur = p.year; html += '<div class="year-group wide"><h3>' + p.year + '</h3><ol class="pubs">'; }
         html += pubItem(p);
       });
       out.innerHTML = html + "</ol></div>";

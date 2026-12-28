@@ -434,3 +434,17 @@ body[data-page="research"] .section { scroll-margin-top: 4.5rem; }
   .area { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 1.25rem 1.35rem; }
   .area figcaption { min-height: 0; }
 }
+
+/* publications page: one card per paper */
+.year-group.wide { display: block; border-top: 1px solid var(--ink-3); padding-top: .8rem; margin-top: 2.25rem; }
+.year-group.wide > h3 { color: var(--ink); margin: 0 0 1rem; }
+.pub-card { display: grid; grid-template-columns: 19rem minmax(0, 1fr); gap: 2rem; align-items: center; padding: 1.4rem 1.6rem; margin-bottom: 1.25rem; }
+.pub-card figure { margin: 0; }
+.pub-card figure img { width: 100%; height: auto; }
+.pub-card .title { font-size: 1.04rem; }
+.pub-card .authors { margin-top: .3rem; }
+.pub-card .summary { margin: .7rem 0 .8rem; padding-top: .7rem; border-top: 1px solid var(--rule); font-size: .94rem; line-height: 1.65; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+@media (max-width: 800px) {
+  .pub-card { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1.2rem 1.25rem; }
+  .pub-card figure { max-width: 22rem; width: 100%; margin: 0 auto; }
+}
