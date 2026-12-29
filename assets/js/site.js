@@ -385,53 +385,59 @@
 
   PAGES.gallery = function () {
     var albums = list(window.GALLERY).filter(function (a) { return list(a.photos).length; });
-    main.innerHTML = head("Gallery", "") +
-      albums.map(function (a, i) {
-        return '<section class="section"' + (i === 0 ? ' style="margin-top:0"' : "") + "><h2>" + a.title +
-          (a.date ? '<span class="more muted">' + a.date + "</span>" : "") + "</h2>" +
-          (a.text ? '<p class="muted" style="max-width:var(--text)">' + a.text + "</p>" : "") +
-          '<div class="gallery">' + list(a.photos).map(function (p) {
-            return '<figure><a href="' + esc(p.src) + '" data-zoom><img src="' + esc(p.src) + '" alt="' + esc(plain(p.caption || a.title)) + '" loading="lazy"></a>' +
-              (p.caption ? "<figcaption>" + p.caption + "</figcaption>" : "") + "</figure>";
-          }).join("") + "</div></section>";
-      }).join("") +
+    /* one card per album: a large photo and three small ones; a click opens the album there */
+    main.innerHTML = head("Gallery", "") + '<div class="albums">' + albums.map(function (a, n) {
+      var more = a.photos.length - 4;
+      return '<article class="card album"><div class="shots">' + a.photos.slice(0, 4).map(function (p, i) {
+        return '<a href="' + esc(p.src) + '" data-album="' + n + '" data-photo="' + i + '"><img src="' + esc(p.src) + '" alt="' + esc(plain(p.caption || a.title)) + '" loading="lazy">' +
+          (i === 3 && more > 0 ? '<span class="more-shots">+' + more + "</span>" : "") + "</a>";
+      }).join("") + '</div><h2><a href="' + esc(a.photos[0].src) + '" data-album="' + n + '" data-photo="0">' + a.title + "</a></h2>" +
+        '<div class="when">' + [a.date, a.photos.length + (a.photos.length === 1 ? " photo" : " photos")].filter(Boolean).join(" &middot; ") + "</div></article>";
+    }).join("") + "</div>" +
       '<dialog class="zoom" id="zoom" aria-label="Photo viewer">' +
+      '<div class="ztop"><b></b><span class="zcount"></span></div>' +
       '<figure><img alt=""><figcaption></figcaption></figure>' +
+      '<div class="strip"></div>' +
       '<button type="button" class="zbtn zclose" aria-label="Close">&times;</button>' +
       '<button type="button" class="zbtn zprev" aria-label="Previous photo">&#8249;</button>' +
-      '<button type="button" class="zbtn znext" aria-label="Next photo">&#8250;</button>' +
-      '<span class="zcount"></span></dialog>';
+      '<button type="button" class="zbtn znext" aria-label="Next photo">&#8250;</button></dialog>';
 
-    /* Photo viewer: click a photo, then use the arrows, arrow keys or swipe. */
-    var dlg = document.getElementById("zoom");
-    var links = Array.prototype.slice.call(main.querySelectorAll("[data-zoom]"));
-    var cur = 0;
+    /* Photo viewer for one album: arrows, arrow keys, swipe, or the small photos below. */
+    var dlg = document.getElementById("zoom"), strip = dlg.querySelector(".strip"), album = albums[0], cur = 0;
     function show(i) {
-      cur = (i + links.length) % links.length;
-      var a = links[cur], cap = a.parentNode.querySelector("figcaption");
-      dlg.querySelector("img").src = a.getAttribute("href");
-      dlg.querySelector("img").alt = a.querySelector("img").alt;
-      dlg.querySelector("figcaption").innerHTML = cap ? cap.innerHTML : "";
-      dlg.querySelector(".zcount").textContent = (cur + 1) + " / " + links.length;
+      var n = album.photos.length; cur = (i + n) % n;
+      var p = album.photos[cur], img = dlg.querySelector("figure img");
+      img.src = p.src; img.alt = plain(p.caption || album.title);
+      dlg.querySelector("figcaption").innerHTML = p.caption || album.text || "";
+      dlg.querySelector(".zcount").textContent = (cur + 1) + " / " + n;
+      strip.querySelectorAll("button").forEach(function (b, k) { b.setAttribute("aria-current", k === cur); });
+      var b = strip.children[cur]; strip.scrollLeft = b.offsetLeft - (strip.clientWidth - b.offsetWidth) / 2;
     }
-    main.addEventListener("click", function (e) {
-      var a = e.target.closest("[data-zoom]");
+    main.querySelector(".albums").addEventListener("click", function (e) {
+      var a = e.target.closest("[data-album]");
       if (!a || !dlg.showModal) return;
       e.preventDefault();
-      show(links.indexOf(a));
+      album = albums[+a.getAttribute("data-album")];
+      dlg.querySelector(".ztop b").innerHTML = album.title;
+      strip.innerHTML = album.photos.map(function (p, i) { return '<button type="button" aria-label="Photo ' + (i + 1) + '"><img src="' + esc(p.src) + '" alt=""></button>'; }).join("");
       dlg.showModal();
+      show(+a.getAttribute("data-photo"));
     });
-    dlg.querySelector(".zprev").addEventListener("click", function (e) { e.stopPropagation(); show(cur - 1); });
-    dlg.querySelector(".znext").addEventListener("click", function (e) { e.stopPropagation(); show(cur + 1); });
+    strip.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (b) show(Array.prototype.indexOf.call(strip.children, b));
+    });
+    dlg.querySelector(".zprev").addEventListener("click", function () { show(cur - 1); });
+    dlg.querySelector(".znext").addEventListener("click", function () { show(cur + 1); });
     dlg.querySelector(".zclose").addEventListener("click", function () { dlg.close(); });
-    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg || e.target.tagName === "FIGURE") dlg.close(); });
     dlg.addEventListener("keydown", function (e) {
       if (e.key === "ArrowLeft") show(cur - 1);
       if (e.key === "ArrowRight") show(cur + 1);
     });
-    var x0 = null;
-    dlg.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-    dlg.addEventListener("touchend", function (e) {
+    var x0 = null, fig = dlg.querySelector("figure");
+    fig.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    fig.addEventListener("touchend", function (e) {
       if (x0 === null) return;
       var dx = e.changedTouches[0].clientX - x0; x0 = null;
       if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
