@@ -48,7 +48,7 @@ window.CV = [
   {
     heading: "Awards",
     rows: [
-      { when: "2023", what: "Best Oral Presentation", where: "", detail: "" }
+      { when: "2023", what: "3rd prize, oral presentation", where: "Departmental Seminar on Acharya P. C. Ray&rsquo;s 161st Birth Anniversary", detail: "" }
     ]
   },
   {
