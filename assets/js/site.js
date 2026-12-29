@@ -310,7 +310,6 @@
         return '<article class="card pub-card talk">' + (t.toc ? "<figure>" + duo(t.toc, "Graphic for the talk: " + t.title) + "</figure>" : "") +
           '<div><div class="talk-date">' + t.date + (t.kind ? " &middot; " + t.kind : "") + '</div><div class="title">' + t.title + "</div>" +
           '<div class="venue">' + t.event + "<br>" + t.place + "</div>" +
-          (t.text ? '<p class="summary">' + t.text + "</p>" : "") +
           (t.doi ? '<div class="actions"><a class="tag" href="https://doi.org/' + esc(t.doi) + '" rel="noopener">Related paper</a></div>' : "") + "</div></article>";
       }).join("") + "</section>" +
       '<section class="section"><h2>Meetings attended</h2><ul class="meetings" style="--half:' + Math.ceil(M.length / 2) + '">' + M.map(function (m) {
