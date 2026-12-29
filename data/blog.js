@@ -222,6 +222,9 @@ window.POSTS = [
     date: "2026",
     title: "Pure clusters: hydrogen fluoride, water, ammonia and hydrogen sulfide",
     tags: ["molecular clusters", "cooperativity"],
+    body: [
+      FAMILY("pure-all", "Rings of four molecules of HF, water, ammonia and hydrogen sulfide, with the energy of one hydrogen bond in each: 9.9, 8.5, 4.6 and 2.7 kcal/mol", "The four families, each as a ring of four molecules. All four bonds in a ring are equally strong. MP2/aug-cc-pVTZ.")
+    ],
     summary: "Four small molecules, four very different hydrogen-bond networks. Measuring each bond separately shows where the differences come from.",
     sections: [
       {
@@ -279,6 +282,9 @@ window.POSTS = [
     date: "2026",
     title: "Mixed clusters: when two molecules compete",
     tags: ["molecular clusters", "cooperativity", "mixtures"],
+    body: [
+      FAMILY("mixed-all", "Six mixed rings of four molecules with the strongest hydrogen bond in each: HF and water 16.7, methanol and water 9.7, ammonia and water 9.4, water and hydrogen sulfide 7.1, HF and ammonia 20.1, HF and hydrogen sulfide 7.6 kcal/mol", "The six families, each as a ring of four molecules, with its strongest hydrogen bond. MP2/aug-cc-pVTZ.")
+    ],
     summary: "In a cluster of two different molecules, each one can bond to its own kind or to the other. Which hydrogen bonds win, and why?",
     sections: [
       {

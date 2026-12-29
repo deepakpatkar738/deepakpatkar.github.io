@@ -503,7 +503,7 @@
     });
   };
 
-  /* Quick calc: the calculators and their formulas are in data/calc.js */
+  /* Toolbox: the calculators and their formulas are in data/calc.js */
   PAGES.calc = function () {
     var secs = list(window.CALCS), cards = [];
     function num(x, digits) {
@@ -521,7 +521,7 @@
       if (Array.isArray(f[2])) box += '<select ' + (box ? 'aria-label="Unit"' : 'id="' + id + '"') + ">" + f[2].map(function (u, i) { return '<option value="' + i + '">' + u[0] + "</option>"; }).join("") + "</select>";
       return '<div class="cf"><label for="' + id + '">' + f[0] + '</label><div class="cbox">' + box + "</div></div>";
     }
-    main.innerHTML = head("Quick calc", "") +
+    main.innerHTML = head("Toolbox", "") +
       '<div class="controls"><div class="chips" role="group" aria-label="Section">' + ["All"].concat(secs.map(function (s) { return s.title; })).map(function (t, i) {
         return '<button class="chip" type="button" data-sec="' + (i ? esc(t) : "") + '" aria-pressed="' + !i + '">' + t + "</button>";
       }).join("") + "</div></div>" +
