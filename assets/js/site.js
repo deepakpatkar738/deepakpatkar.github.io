@@ -55,6 +55,11 @@
   }
 
   /* ---------- header & footer ---------- */
+  /* the ring logo: one molecule drawn four times; colours in style.css (.logo) */
+  var MOL = '<path d="M-80-89H-29V-71H-80z"/><circle cx="-80" cy="-80" r="22"/><path fill-rule="evenodd" d="M-33-80a16 16 0 1 0 32 0a16 16 0 1 0-32 0zM-25.5-80a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0-17 0z"/><circle cx="11" cy="-80" r="6.5"/><circle cx="28.5" cy="-80" r="6.5"/><circle cx="46" cy="-80" r="6.5"/>';
+  var LOGO = '<svg class="logo" viewBox="-104 -104 208 208" aria-hidden="true">' + ["r", "g", "b", "k"].map(function (k, i) {
+    return '<g class="' + k + '" transform="rotate(' + i * 90 + ')">' + MOL + "</g>";
+  }).join("") + "</svg>";
   function header() {
     var el = document.querySelector(".site-header");
     if (!el) return;
@@ -65,7 +70,7 @@
       return '<a href="' + n.href + '"' + cur + ">" + n.label + "</a>";
     }).join("");
     el.innerHTML = '<div class="wrap">' +
-      '<a class="brand" href="index.html">' + esc(S.name) + "<small>" + esc(S.field || "") + "</small></a>" +
+      '<a class="brand" href="index.html">' + LOGO + "<span>" + esc(S.name) + "<small>" + esc(S.field || "") + "</small></span></a>" +
       '<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>' +
       '<nav class="nav" id="nav" aria-label="Main">' + links +
       '<button class="icon-btn" id="theme-btn" type="button"></button></nav></div>';
