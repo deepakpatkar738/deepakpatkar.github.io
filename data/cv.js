@@ -4,11 +4,12 @@
      when    the date, or the short label on the left
      what    bold first line          where   normal second line
      detail  smaller grey line below
+   timeline: true puts the dates on a line; wide: true makes the card full width.
    ========================================================================== */
 
 window.CV = [
   {
-    heading: "Appointments",
+    heading: "Appointments", timeline: true,
     rows: [
       { when: "2025 &ndash; 2027", what: "Postdoctoral Fellow",
         where: "Fujian Institute of Research on the Structure of Matter, Chinese Academy of Sciences, Fuzhou",
@@ -22,7 +23,7 @@ window.CV = [
     ]
   },
   {
-    heading: "Education",
+    heading: "Education", timeline: true,
     rows: [
       { when: "2019 &ndash; 2024", what: "PhD, Chemistry",
         where: "Dr. Harisingh Gour Vishwavidyalaya, Sagar, India",
@@ -36,7 +37,7 @@ window.CV = [
     ]
   },
   {
-    heading: "Fellowships",
+    heading: "Fellowships", timeline: true, wide: true,
     rows: [
       { when: "2027", what: "NAWA Ulam Postdoctoral Fellowship", where: "Polish National Agency for Academic Exchange", detail: "" },
       { when: "2025 &ndash; 2027", what: "CAS Postdoctoral Fellowship", where: "Chinese Academy of Sciences", detail: "" },

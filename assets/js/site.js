@@ -189,12 +189,12 @@
     var P = window.PROFILE || {};
     var news = list(window.NEWS);
     var html =
-      '<section class="intro"><div>' +
+      '<section class="card intro"><div class="hello">' +
       "<h1>" + esc(S.honorific ? S.honorific + " " : "") + esc(S.name) + "</h1>" +
       '<p class="role">' + esc(S.position) + " &middot; " + esc(S.degree ? S.degree + " " : "") + esc(S.field) + "<br>" + esc(S.affiliation) + "</p>" +
       '<div class="about">' + list(P.about).map(function (p) { return "<p>" + p + "</p>"; }).join("") + "</div>" +
-      '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:.5rem">' + linkIcons(true) +
-      '<a class="btn" href="' + esc(S.cv) + '" style="margin-top:1.5rem">' + icon("download") + "CV (PDF)</a></div>" +
+      '<div class="reach">' + linkIcons(true) +
+      '<a class="btn" href="' + esc(S.cv) + '">' + icon("download") + "CV (PDF)</a></div>" +
       "</div>" +
       '<figure class="portrait"><img src="assets/img/portrait.jpg" alt="Portrait of ' + esc(S.name) + '" width="800" height="1000">' +
       "</figure></section>";
@@ -205,11 +205,11 @@
     var recent = PUBS.filter(function (p) { return p.type !== "forthcoming"; }).slice(0, S.recentPapers || 8);
     function box(label, inner) { return '<div class="scroll-box" tabindex="0" role="region" aria-label="' + label + '">' + inner + "</div>"; }
     html += '<div class="two-col">' +
-      '<section class="section"><h2>News</h2>' +
-      box("News", '<ul class="rows compact">' + news.map(function (n) {
+      '<section class="card"><h2>News</h2>' +
+      box("News", '<ul class="line">' + news.map(function (n) {
         return '<li><span class="when">' + n.date + "</span><span>" + n.text + "</span></li>";
       }).join("") + "</ul>") + "</section>" +
-      '<section class="section"><h2>Recent papers<a class="more" href="publications.html">All papers</a></h2>' +
+      '<section class="card"><h2>Recent papers<a class="more" href="publications.html">All papers</a></h2>' +
       box("Recent papers", '<ol class="pubs">' + recent.map(function (p) { return pubItem(p, { compact: true }); }).join("") + "</ol>") +
       "</section></div>";
 
@@ -445,9 +445,11 @@
   };
 
   PAGES.cv = function () {
+    /* cards two by two in the order of data/cv.js; wide: true takes the full width,
+       timeline: true puts the dates on a line */
     main.innerHTML = head("Curriculum vitae", '<a class="btn" href="' + esc(S.cv) + '">' + icon("download") + "Download full CV (PDF)</a>") +
-      list(window.CV).map(function (sec, i) {
-        return '<section class="section"' + (i === 0 ? ' style="margin-top:0"' : "") + "><h2>" + sec.heading + '</h2><ul class="rows">' +
+      '<div class="cv-grid">' + list(window.CV).map(function (sec) {
+        return '<section class="card' + (sec.wide ? " wide" : "") + '"><h2>' + sec.heading + '</h2><ul class="' + (sec.timeline ? "line" : "facts") + '">' +
           list(sec.rows).map(function (r) {
             return '<li><span class="when">' + r.when + "</span><div>" +
               (r.what ? '<div class="what">' + r.what + "</div>" : "") +
@@ -455,7 +457,7 @@
               (r.detail ? '<div class="detail">' + r.detail + "</div>" : "") + "</div></li>";
           }).join("") + "</ul></section>";
       }).join("") +
-      '<section class="section"><h2>Publications and talks</h2><p>See <a href="publications.html">Publications</a> and <a href="talks.html">Talks</a>.</p></section>';
+      '<section class="card"><h2>Publications and talks</h2><p>See <a href="publications.html">Publications</a> and <a href="talks.html">Talks</a>.</p></section></div>';
   };
 
   PAGES.links = function () {
