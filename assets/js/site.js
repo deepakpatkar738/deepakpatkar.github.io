@@ -458,14 +458,11 @@
       '<section class="section"><h2>Publications and talks</h2><p>See <a href="publications.html">Publications</a> and <a href="talks.html">Talks</a>.</p></section>';
   };
 
-  /* energy units: how many of each unit make one hartree (CODATA 2022) */
-  var UNITS = [["kcal/mol", 627.509474], ["kJ/mol", 2625.49964], ["hartree", 1], ["eV", 27.2113862], ["cm<sup>&minus;1</sup>", 219474.6314], ["K", 315775.025]];
-
   PAGES.links = function () {
     var secs = list(window.LINKS), pick = "";
     main.innerHTML = head("Links", "") +
       '<div class="controls"><input type="search" id="lq" placeholder="Search the links, for example docking or basis set" aria-label="Search the links">' +
-      '<div class="chips" role="group" aria-label="Topic">' + ["All"].concat(secs.map(function (s) { return s.title; }), "Energy units").map(function (t, i) {
+      '<div class="chips" role="group" aria-label="Topic">' + ["All"].concat(secs.map(function (s) { return s.title; })).map(function (t, i) {
         return '<button class="chip" type="button" data-sec="' + (i ? esc(t) : "") + '" aria-pressed="' + !i + '">' + t + "</button>";
       }).join("") + "</div></div>" +
       '<div id="link-out">' + secs.map(function (s) {
@@ -475,19 +472,9 @@
           }).join("") + "</ul></div>";
         }).join("") + "</section>";
       }).join("") +
-      '<section class="section link-sec" data-sec="Energy units"><h2>Energy units</h2><div class="card link-group"><h3>Type in any box, the others follow</h3><div class="units">' +
-      UNITS.map(function (u, i) { return '<label><input type="number" step="any" data-unit="' + i + '"><span>' + u[0] + "</span></label>"; }).join("") +
-      "</div></div></section>" +
       '</div><p class="empty" id="link-empty" hidden>No links match.</p>';
 
-    var q = document.getElementById("lq"), boxes = main.querySelectorAll("[data-unit]");
-    function convert(from) {
-      var h = parseFloat(boxes[from].value) / UNITS[from][1];
-      boxes.forEach(function (b, i) { if (i !== from) b.value = isFinite(h) ? Number((h * UNITS[i][1]).toPrecision(7)) : ""; });
-    }
-    boxes.forEach(function (b, i) { b.addEventListener("input", function () { convert(i); }); });
-    boxes[0].value = 1; convert(0);
-
+    var q = document.getElementById("lq");
     /* a word finds a link by its name, its note or the heading above it */
     function filter() {
       var v = q.value.trim().toLowerCase(), any = false;
@@ -495,7 +482,7 @@
       main.querySelectorAll(".link-sec").forEach(function (sec) {
         var open = !pick || sec.getAttribute("data-sec") === pick, secHit = false;
         sec.querySelectorAll(".link-group").forEach(function (g) {
-          var all = !v || has(g.querySelector("h3")) || has(sec.querySelector("h2")), gHit = all || (g.querySelector(".units") && has(g));
+          var all = !v || has(g.querySelector("h3")) || has(sec.querySelector("h2")), gHit = all;
           g.querySelectorAll("li").forEach(function (li) {
             var hit = all || has(li);
             li.hidden = !hit; if (hit) gHit = true;
@@ -512,6 +499,73 @@
         pick = b.getAttribute("data-sec");
         main.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", c === b); });
         filter();
+      });
+    });
+  };
+
+  /* Quick calc: the calculators and their formulas are in data/calc.js */
+  PAGES.calc = function () {
+    var secs = list(window.CALCS), cards = [];
+    function num(x, digits) {
+      if (typeof x === "string") return x;
+      if (typeof x !== "number" || !isFinite(x)) return "&ndash;";
+      if (x === 0) return "0";
+      var a = Math.abs(x);
+      if (a >= 1e-3 && a < 1e9) return String(Number(x.toPrecision(Math.max(digits || 5, a >= 1e5 ? 9 : 0)))).replace("-", "&minus;");
+      var p = x.toExponential((digits || 5) - 1).split("e");
+      return String(Number(p[0])).replace("-", "&minus;") + " &times; 10<sup>" + String(Number(p[1])).replace("-", "&minus;") + "</sup>";
+    }
+    function field(f, id) {
+      var box = "";
+      if (f[3] !== "only") box = '<input id="' + id + '" ' + (f[2] === "text" ? 'type="text" spellcheck="false" autocomplete="off"' : 'type="number" step="any"') + ' value="' + esc(String(f[1])) + '">';
+      if (Array.isArray(f[2])) box += '<select ' + (box ? 'aria-label="Unit"' : 'id="' + id + '"') + ">" + f[2].map(function (u, i) { return '<option value="' + i + '">' + u[0] + "</option>"; }).join("") + "</select>";
+      return '<div class="cf"><label for="' + id + '">' + f[0] + '</label><div class="cbox">' + box + "</div></div>";
+    }
+    main.innerHTML = head("Quick calc", "") +
+      '<div class="controls"><div class="chips" role="group" aria-label="Section">' + ["All"].concat(secs.map(function (s) { return s.title; })).map(function (t, i) {
+        return '<button class="chip" type="button" data-sec="' + (i ? esc(t) : "") + '" aria-pressed="' + !i + '">' + t + "</button>";
+      }).join("") + "</div></div>" +
+      secs.map(function (s) {
+        return '<section class="section calc-sec" data-sec="' + esc(s.title) + '"><h2>' + s.title + '</h2><div class="calcs">' + s.items.map(function (c) {
+          var n = cards.push(c) - 1, id = "c" + n + "-";
+          return '<article class="card calc" data-calc="' + n + '"><h3>' + c.name + '</h3><div class="cfs">' +
+            (c.units ? c.units.map(function (u, i) { return field([u[0], ""], id + i); }) : c.in.map(function (f, i) { return field(f, id + i); })).join("") + "</div>" +
+            (c.out ? '<dl aria-live="polite">' + c.out.map(function (o) { return "<div><dt>" + o + "</dt><dd></dd></div>"; }).join("") + "</dl>" : "") +
+            (c.formula ? '<p class="how">' + c.formula + "</p>" : "") + "</article>";
+        }).join("") + "</div></section>";
+      }).join("");
+
+    main.querySelectorAll(".calc").forEach(function (el) {
+      var c = cards[+el.getAttribute("data-calc")], fs = [].slice.call(el.querySelectorAll(".cf"));
+      if (c.units) {
+        var boxes = fs.map(function (f) { return f.querySelector("input"); });
+        var convert = function (from) {
+          var u = c.units[from][1], x = parseFloat(boxes[from].value), ref = typeof u === "number" ? x / u : u[1](x);
+          boxes.forEach(function (b, i) {
+            if (i === from) return;
+            var w = c.units[i][1], y = typeof w === "number" ? ref * w : w[0](ref);
+            b.value = isFinite(y) ? Number(y.toPrecision(7)) : "";
+          });
+        };
+        boxes.forEach(function (b, i) { b.addEventListener("input", function () { convert(i); }); });
+        boxes[c.start[0]].value = c.start[1]; convert(c.start[0]);
+        return;
+      }
+      var run = function () {
+        var res = c.run(c.in.map(function (f, i) {
+          var inp = fs[i].querySelector("input"), sel = fs[i].querySelector("select"), k = sel ? f[2][+sel.value][1] : 1;
+          return f[2] === "text" ? inp.value : inp ? parseFloat(inp.value) * k : k;
+        }));
+        el.querySelectorAll("dd").forEach(function (d, i) { d.innerHTML = res ? num(res[i], c.digits) : "&ndash;"; });
+      };
+      el.addEventListener("input", run); run();
+    });
+
+    main.querySelectorAll(".chip").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var pick = b.getAttribute("data-sec");
+        main.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+        main.querySelectorAll(".calc-sec").forEach(function (s) { s.hidden = !!pick && s.getAttribute("data-sec") !== pick; });
       });
     });
   };
@@ -541,78 +595,77 @@
     /* a body line that already starts with <p ...>, <table> or <figure> is used as-is */
     function paras(a) { return list(a).map(function (b) { return /^<(p[ >]|table|figure)/.test(b) ? b : "<p>" + b + "</p>"; }).join(""); }
 
-    var toc = "", articles = "";
-    posts.forEach(function (p) {
-      var pid = slug(p.title);
-      var first = !toc;
-      toc += '<li data-post="' + pid + '"' + (first ? ' class="open"' : "") + '><div class="toc-row">' +
-        (list(p.sections).length ? '<button type="button" class="toc-toggle" aria-expanded="' + first + '" aria-label="Show or hide sections"></button>' : "") +
-        '<a href="#' + pid + '" class="toc-post">' + p.title + "</a></div>";
-      if (list(p.sections).length) {
-        toc += "<ol>" + p.sections.map(function (s) {
-          return '<li><a href="#' + pid + "--" + slug(s.heading) + '">' + s.heading + "</a></li>";
-        }).join("") + (list(p.refs).length || typeof p.refs === "string" ? '<li><a href="#' + pid + '--references">References</a></li>' : "") + "</ol>";
-      }
-      toc += "</li>";
+    function minutes(p) {
+      var text = [p.summary].concat(list(p.body), list(p.sections).reduce(function (a, x) { return a.concat(x.body); }, [])).join(" ");
+      return Math.max(1, Math.round(plain(text).split(/\s+/).length / 200)) + " min read";
+    }
+    /* the cover of a post is its first graphic */
+    function cover(p) {
+      var all = list(p.body).concat(list(p.sections).reduce(function (a, x) { return a.concat(x.body); }, [])).join("");
+      var f = /<figure class="family-fig">([\s\S]*?)<figcaption>/.exec(all);
+      return f ? '<div class="cover">' + f[1].replace(/alt="[^"]*"/g, 'alt=""') + "</div>" : "";
+    }
+    posts.forEach(function (p) { p.id = slug(p.title); p.meta = p.date + " &middot; " + minutes(p); });
 
+    function front() {
+      main.innerHTML = head("Blog", "") + '<div class="posts">' + posts.map(function (p) {
+        return '<article class="card post-card">' + cover(p) + '<div class="post-text"><div class="meta">' + p.meta + "</div>" +
+          '<h2><a href="#' + p.id + '">' + p.title + "</a></h2><p>" + p.summary + "</p></div></article>";
+      }).join("") + "</div>";
+    }
+
+    function step(p, label, side) {
+      return p ? '<a class="card ' + side + '" href="#' + p.id + '"><span>' + label + "</span><b>" + p.title + "</b></a>" : '<a class="card ' + side + '" href="blog.html"><span>Blog</span><b>All posts</b></a>';
+    }
+
+    var io = null;
+    function read(p, n) {
       var refs = typeof p.refs === "string" ? [p.refs] : list(p.refs);
-      articles += '<article class="post" id="' + pid + '">' +
-        '<div class="meta">' + p.date + "</div>" +
-        "<h2>" + p.title + "</h2>" +
-        (p.summary ? '<p class="lede">' + p.summary + "</p>" : "") +
+      var heads = list(p.sections).map(function (x) { return [p.id + "--" + slug(x.heading), x.heading]; });
+      if (refs.length) heads.push([p.id + "--references", "References"]);
+      main.innerHTML = '<article class="post" id="' + p.id + '"><header class="post-head">' +
+        '<a class="back" href="blog.html">&larr; All posts</a><h1>' + p.title + '</h1><p class="lede">' + p.summary + '</p><div class="meta">' + p.meta + "</div></header>" +
+        '<div class="blog-layout"><div class="blog-main">' +
         (p.image ? '<figure class="post-fig"><img src="' + esc(p.image) + '" alt="">' + (p.imageCaption ? "<figcaption>" + p.imageCaption + "</figcaption>" : "") + "</figure>" : "") +
         paras(p.body) +
-        list(p.sections).map(function (s) {
-          return '<h3 id="' + pid + "--" + slug(s.heading) + '">' + s.heading + "</h3>" + paras(s.body);
-        }).join("") +
-        (refs.length ? '<h3 id="' + pid + '--references">References</h3><ol class="refs">' + refs.map(function (r) { return "<li>" + r + "</li>"; }).join("") + "</ol>" : "") +
-        "</article>";
-    });
+        list(p.sections).map(function (x, i) { return '<h2 id="' + heads[i][0] + '">' + x.heading + "</h2>" + paras(x.body); }).join("") +
+        (refs.length ? '<h2 id="' + p.id + '--references">References</h2><ol class="refs">' + refs.map(function (r) { return "<li>" + r + "</li>"; }).join("") + "</ol>" : "") +
+        "</div>" +
+        '<aside class="toc"><details open><summary>In this post</summary><ol>' + heads.map(function (h) { return '<li><a href="#' + h[0] + '">' + h[1] + "</a></li>"; }).join("") + "</ol></details></aside></div>" +
+        '<nav class="post-nav" aria-label="More posts">' + step(posts[n - 1], "Previous", "prev") + step(posts[n + 1], "Next", "next") + "</nav></article>";
+      /* on phones the contents sit above the text, so start folded */
+      if (window.matchMedia && matchMedia("(max-width: 900px)").matches) main.querySelector(".toc details").open = false;
 
-    main.innerHTML = head("Blog", "") +
-      '<div class="blog-layout"><div class="blog-main">' + articles + "</div>" +
-      '<aside class="toc" aria-label="Contents"><div class="toc-inner">' +
-      '<button type="button" class="toc-title" aria-expanded="true">Contents</button><ol class="toc-list">' + toc + "</ol></div></aside></div>";
-
-    /* Contents panel: click a post's arrow to open or close its sections,
-       click "Contents" to fold the whole list. */
-    var manual = false;
-    /* on phones the contents sit above the posts, so start folded */
-    if (window.matchMedia && matchMedia("(max-width: 900px)").matches) {
-      main.querySelector(".toc").classList.add("folded");
-      main.querySelector(".toc-title").setAttribute("aria-expanded", "false");
-    }
-    function setOpen(li, open) {
-      li.classList.toggle("open", open);
-      var b = li.querySelector(".toc-toggle"); if (b) b.setAttribute("aria-expanded", open);
-    }
-    main.querySelector(".toc").addEventListener("click", function (e) {
-      var tg = e.target.closest(".toc-toggle");
-      if (tg) { manual = true; var li = tg.closest("li[data-post]"); setOpen(li, !li.classList.contains("open")); return; }
-      var tt = e.target.closest(".toc-title");
-      if (tt) { var folded = main.querySelector(".toc").classList.toggle("folded"); tt.setAttribute("aria-expanded", !folded); }
-    });
-
-    /* highlight the section currently on screen */
-    if ("IntersectionObserver" in window) {
-      var tocLinks = {};
-      main.querySelectorAll(".toc a").forEach(function (a) { tocLinks[a.getAttribute("href").slice(1)] = a; });
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (!en.isIntersecting || !tocLinks[en.target.id]) return;
-          main.querySelectorAll(".toc a.active").forEach(function (x) { x.classList.remove("active"); });
-          tocLinks[en.target.id].classList.add("active");
-          /* follow the reader: open the post being read (and, until the reader
-             uses the arrows, close the others) */
-          var post = en.target.closest(".post");
-          main.querySelectorAll(".toc li[data-post]").forEach(function (li) {
-            var here = !!post && li.getAttribute("data-post") === post.id;
-            if (here) setOpen(li, true); else if (!manual) setOpen(li, false);
+      /* mark the section on screen in the contents */
+      if (io) io.disconnect();
+      if ("IntersectionObserver" in window) {
+        io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) main.querySelectorAll(".toc a").forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id); });
           });
-        });
-      }, { rootMargin: "-15% 0px -70% 0px" });
-      main.querySelectorAll(".post h3[id], .post[id]").forEach(function (el) { io.observe(el); });
+        }, { rootMargin: "-10% 0px -70% 0px" });
+        main.querySelectorAll(".blog-main h2[id]").forEach(function (h) { io.observe(h); });
+      }
     }
+
+    /* blog.html shows all posts; blog.html#post or #post--section opens one */
+    var shown = null, site = document.title;
+    function route() {
+      var hash = decodeURIComponent(location.hash.slice(1)), id = hash.split("--")[0], n = -1;
+      if (hash === "main") return;
+      posts.forEach(function (p, i) { if (p.id === id) n = i; });
+      if (shown !== n) {
+        if (n < 0) front(); else read(posts[n], n);
+        document.title = n < 0 ? site : plain(posts[n].title) + " \u00b7 " + S.name;
+        shown = n;
+      }
+      var target = n >= 0 && hash !== id && document.getElementById(hash);
+      if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
+    }
+    window.addEventListener("hashchange", route);
+    shown = -2; route();
+    /* the graphics have their height only now: go to the section again */
+    window.addEventListener("load", function () { if (location.hash.indexOf("--") > 0) route(); });
   };
 
   /* Pages switched off in config.js send visitors back to the home page. */

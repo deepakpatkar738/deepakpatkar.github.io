@@ -73,6 +73,7 @@ window.SITE = {
     { label: "Gallery",      href: "gallery.html",  feature: "gallery" },
     { label: "Blog",         href: "blog.html",     feature: "blog" },
     { label: "Join us",      href: "join.html",     feature: "openings" },
+    { label: "Quick calc",   href: "calc.html" },
     { label: "Links",        href: "links.html" },
     { label: "CV",           href: "cv.html" }
   ]
