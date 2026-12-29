@@ -322,6 +322,10 @@
       return '<img class="' + (v ? "on-dark" : "on-light") + '" src="assets/img/' + path + v + '.svg" alt="' + esc(plain(alt)) + '">';
     }).join("");
   }
+  function deflist(rows) {
+    return rows ? "<dl>" + rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("") + "</dl>" : "";
+  }
+
   PAGES.research = function () {
     var R = list((window.PROFILE || {}).research);
     main.innerHTML = head("Research", "") +
@@ -359,6 +363,7 @@
 
   function tool(s) {
     var body = "<h3>" + (s.logo ? duo("software/" + s.logo, s.name) : s.name) + "</h3><p>" + s.text + "</p>" +
+      deflist(s.io) +
       (s.numbers ? '<div class="numbers">' + s.numbers.map(function (r) { return "<div><b>" + r[0] + "</b><span>" + r[1] + "</span></div>"; }).join("") + "</div>" : "") +
       '<div class="actions">' + list(s.links).map(function (l) { return '<a class="btn" href="' + esc(l.url) + '" rel="noopener">' + l.label + "</a>"; }).join("") + "</div>";
     if (!s.figure) return '<article class="card tool">' + body + "</article>";
