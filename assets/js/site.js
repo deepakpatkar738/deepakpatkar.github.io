@@ -236,7 +236,7 @@
       var best = 0, size = "";
       for (var k = 0; k <= 60; k++) {
         for (var sign = -1; sign <= 1; sign += 2) {
-          var px = 16 + sign * k * 0.025 + "px";
+          var px = 18.5 + sign * k * 0.025 + "px";
           bio.style.fontSize = px;
           var f = fill();
           if (f > best + 0.02) { best = f; size = px; }
@@ -248,7 +248,7 @@
     }
     fit();
     window.addEventListener("resize", fit);
-    window.addEventListener("load", fit);
+    if (document.fonts) document.fonts.ready.then(function () { wide = 0; fit(); });
   };
 
   PAGES.publications = function () {
@@ -337,25 +337,28 @@
           '<article class="card area"><figure>' + duo("research/" + r.figure, r.caption) + "</figure>" +
           "<div><p>" + r.text + "</p></div></article></section>";
       }).join("");
-    /* Beside the figure the text is 11 full lines. Fonts differ between computers,
+    /* Beside the figure the text is 10 or 11 full lines. Fonts differ between computers,
        so the type size is adjusted a little until the last line is full as well. */
     function fit() {
       main.querySelectorAll(".area p").forEach(function (p) {
         p.style.fontSize = p.style.textAlignLast = "";
         if (matchMedia("(max-width: 800px)").matches) return;
-        var ok = [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6].some(function (k) {
-          p.style.fontSize = (3.5 + k * 0.03) + "cqw";
+        function find(least) { return [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 7, -7, 8, -8].some(function (k) {
+          p.style.fontSize = (3.9 + k * 0.03) + "cqw";
           var box = p.getBoundingClientRect(), line = parseFloat(getComputedStyle(p).lineHeight), r = document.createRange();
-          if (Math.round(box.height / line) !== 11) return false;
+          var n = Math.round(box.height / line);
+          if (n !== 11 && n !== 10) return false;
           r.selectNodeContents(p);
           var end = Math.max.apply(null, Array.prototype.map.call(r.getClientRects(), function (c) { return c.bottom > box.bottom - line / 2 ? c.right : 0; }));
-          return (end - box.left) / box.width > 0.9;
-        });
+          return (end - box.left) / box.width > least;
+        }); }
+        var ok = find(0.9) || find(0.75);
         if (ok) p.style.textAlignLast = "justify"; else p.style.fontSize = "";
       });
     }
     fit();
     window.addEventListener("resize", fit);
+    if (document.fonts) document.fonts.ready.then(fit);
     /* the page is drawn after loading, so a link such as research.html#area-3 is followed here */
     var t = /^#area-\d+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
     if (t) t.scrollIntoView();
