@@ -364,22 +364,22 @@
     var initials = plain(p.name).replace(/^(Prof|Dr)\.?\s+/i, "").split(/\s+/).map(function (w) { return w[0]; }).join("").slice(0, 2);
     return '<article class="card person">' +
       (p.photo ? '<img src="' + esc(p.photo) + '" alt="' + esc(p.name) + '" loading="lazy">' : '<div class="ph">' + initials + "</div>") +
-      "<div>" + (p.role ? '<div class="role">' + p.role + "</div>" : "") +
-      "<h3>" + p.name + "</h3>" +
-      '<div class="org">' + [p.title, p.org].filter(Boolean).join("<br>") + "</div>" +
-      '<div class="plinks">' + list(p.links).map(function (l) { return '<a href="' + esc(l.url) + '" rel="noopener">' + l.label + "</a>"; }).join("") + "</div>" +
-      (p.email ? '<div class="mail">' + esc(p.email) + "</div>" : "") + "</div></article>";
+      '<div class="who"><h3>' + p.name + "</h3>" +
+      '<div class="role">' + [p.role, p.title].filter(Boolean).join(" &middot; ") + "</div>" +
+      '<div class="org">' + p.org + "</div>" +
+      (p.email ? '<div class="mail">' + esc(p.email) + "</div>" : "") +
+      '<div class="plinks">' + list(p.links).map(function (l) { return '<a class="tag" href="' + esc(l.url) + '" rel="noopener">' + l.label + "</a>"; }).join("") + "</div></div></article>";
   }
   PAGES.people = function () {
     var P = window.PEOPLE || {};
     var html = head(on("group") ? "Group" : "People", "");
     if (on("group")) {
       html += '<section class="section" style="margin-top:0"><h2>Members</h2>' +
-        (list(P.group).length ? '<div class="grid people-grid">' + P.group.map(personCard).join("") + "</div>" : '<p class="muted">No members listed yet.</p>') + "</section>";
-      if (list(P.alumni).length) html += '<section class="section"><h2>Alumni</h2><div class="grid people-grid">' + P.alumni.map(personCard).join("") + "</div></section>";
+        (list(P.group).length ? '<div class="people-grid">' + P.group.map(personCard).join("") + "</div>" : '<p class="muted">No members listed yet.</p>') + "</section>";
+      if (list(P.alumni).length) html += '<section class="section"><h2>Alumni</h2><div class="people-grid">' + P.alumni.map(personCard).join("") + "</div></section>";
     }
-    html += '<section class="section"' + (on("group") ? "" : ' style="margin-top:0"') + '><h2>Supervisors</h2><div class="grid people-grid">' + list(P.mentors).map(personCard).join("") + "</div></section>" +
-      '<section class="section"><h2>Collaborators</h2><div class="team">' + list(P.collaborators).map(personCard).join("") + "</div></section>";
+    html += '<section class="section"' + (on("group") ? "" : ' style="margin-top:0"') + '><h2>Supervisors</h2><div class="people-grid">' + list(P.mentors).map(personCard).join("") + "</div></section>" +
+      '<section class="section"><h2>Collaborators</h2><div class="people-grid">' + list(P.collaborators).map(personCard).join("") + "</div></section>";
     main.innerHTML = html;
   };
 

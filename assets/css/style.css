@@ -229,14 +229,6 @@ a.tag:hover, button.tag:hover { border-color: var(--accent); color: var(--accent
 .card p { color: var(--ink-2); font-size: .95rem; }
 .card .actions { display: flex; gap: .5rem; flex-wrap: wrap; }
 
-.person { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 1rem; align-items: start; }
-.person img { width: 76px; height: 92px; object-fit: cover; border-radius: 3px; background: var(--rule); }
-.person .ph { width: 76px; height: 92px; border-radius: 3px; background: var(--rule); display: grid; place-items: center; font-family: var(--serif); color: var(--ink-3); font-size: 1.4rem; }
-.person h3 { font-size: 1.05rem; margin: 0; }
-.person .role { font-family: var(--mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); }
-.person .org { font-size: .88rem; color: var(--ink-2); line-height: 1.45; margin: .15rem 0 .45rem; }
-.person .plinks { font-size: .85rem; display: flex; flex-wrap: wrap; gap: .2rem .8rem; }
-.person .mail { font-size: .88rem; color: var(--ink-3); overflow-wrap: anywhere; margin-top: .2rem; }
 
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
 .gallery figure { margin: 0; }
@@ -297,9 +289,6 @@ a.tag:hover, button.tag:hover { border-color: var(--accent); color: var(--accent
 .theme.no-img p { max-width: none; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 
 /* people: larger portraits */
-.people-grid { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
-.person { grid-template-columns: 118px minmax(0, 1fr); gap: 1.15rem; }
-.person img, .person .ph { width: 118px; height: 148px; object-fit: cover; object-position: 50% 20%; border-radius: 4px; border: 1px solid var(--rule); }
 
 /* gallery zoom */
 .gallery a { display: block; overflow: hidden; }
@@ -458,17 +447,24 @@ body[data-page="research"] .section { scroll-margin-top: 4.5rem; }
 .meetings .when { color: var(--accent); font-size: .92rem; }
 
 /* people page */
-.team { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
-.team .person { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .9rem; padding: 1.5rem 1.25rem; }
-.team .person img, .team .person .ph { width: 120px; height: 120px; border-radius: 50%; }
-.team .person > div:last-child { display: flex; flex-direction: column; flex: 1; width: 100%; }
-.team .plinks { justify-content: center; margin-top: auto; }
+/* one card for everyone: photo left, details right, links on one line at the bottom */
+.people-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.person { display: grid; grid-template-columns: 9.2rem minmax(0, 1fr); gap: 1.25rem; align-items: center; }
+.person img, .person .ph { width: 100%; aspect-ratio: 5 / 6; object-fit: cover; object-position: 50% 20%; border-radius: var(--radius); border: 1px solid var(--rule); background: var(--rule); }
+.person .ph { display: grid; place-items: center; font-family: var(--serif); color: var(--ink-3); font-size: 1.8rem; }
+.person .who { display: flex; flex-direction: column; height: 100%; }
+.person h3 { font-size: 1.12rem; margin: 0; }
+.person .role { font-size: .88rem; color: var(--accent); margin: .15rem 0 .45rem; }
+.person .org { font-size: .9rem; color: var(--ink-2); line-height: 1.45; }
+.person .mail { font-size: .88rem; color: var(--ink-3); overflow-wrap: anywhere; margin: .25rem 0 .55rem; }
+.person .plinks { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: auto; }
 @media (max-width: 800px) {
   .meetings { display: block; }
-  .team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .people-grid { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 640px) {
-  .team { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 480px) {
+  .person { grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding: 1rem; }
+  .person .mail { font-size: .8rem; }
 }
 
 /* home page: two equal columns, a line between papers */
