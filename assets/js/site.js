@@ -232,13 +232,19 @@
       if (!bio || bio.clientWidth === wide) return;
       wide = bio.clientWidth;
       bio.style.textAlignLast = "auto";
-      for (var k = 0; k <= 30; k++) {
+      /* first choice a nearly full line; in narrow windows a little less will do */
+      var best = 0, size = "";
+      for (var k = 0; k <= 60; k++) {
         for (var sign = -1; sign <= 1; sign += 2) {
-          bio.style.fontSize = 16 + sign * k * 0.05 + "px";
-          if (fill() > 0.94) { bio.style.textAlignLast = "justify"; return; }
+          var px = 16 + sign * k * 0.025 + "px";
+          bio.style.fontSize = px;
+          var f = fill();
+          if (f > best + 0.02) { best = f; size = px; }
+          if (f > 0.94) { k = 99; break; }
         }
       }
-      bio.style.fontSize = "";
+      bio.style.fontSize = size;
+      if (best > 0.8) bio.style.textAlignLast = "justify";
     }
     fit();
     window.addEventListener("resize", fit);
