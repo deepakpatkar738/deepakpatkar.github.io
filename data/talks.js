@@ -1,7 +1,8 @@
 /* ==========================================================================
    TALKS (you presented) and MEETINGS (you attended)  -  newest first.
    toc:   graphic beside the talk: assets/img/<toc>.svg and <toc>-dark.svg
-   doi:   the related paper (optional)
+   doi:   the related paper (optional); its abstract comes from publications.js
+   ppt:   slides, e.g. "papers/x.pptx" (optional). Without it the PPT button says "Coming soon".
    ========================================================================== */
 
 window.TALKS = [

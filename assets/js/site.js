@@ -125,6 +125,17 @@
     return "@" + (p.type === "preprint" ? "misc" : "article") + "{" + key + ",\n" +
       f.map(function (x) { return "  " + x[0] + " = {" + x[1] + "}"; }).join(",\n") + "\n}";
   }
+  /* the abstract opens under the card; "from" is a line shown above it */
+  function abstractBox(text, from) {
+    /* keep O-H...N on one line */
+    text = text && text.replace(/[A-Z](<sub>\w<\/sub>)?&ndash;H(&middot;){3}[A-Z](<sub>\w<\/sub>)?/g, '<span class="hb">$&</span>');
+    return text ? '<div class="abstract" hidden>' + (from ? '<p class="from">' + from + "</p>" : "") + "<p>" + text + "</p></div>" : "";
+  }
+  function abstractBtn(text, label) { return text ? '<button class="tag" type="button" data-abs aria-expanded="false">' + (label || "Abstract") + "</button>" : ""; }
+  function blogBtn(id) { return id ? '<a class="tag" href="blog.html#' + esc(id) + '">Blog</a>' : ""; }
+  /* slides: a link when the file is there, otherwise a button that says so */
+  function pptBtn(file) { return file ? '<a class="tag" href="' + esc(file) + '">PPT</a>' : '<button class="tag" type="button" data-soon>PPT</button>'; }
+
   function pubItem(p, opts) {
     opts = opts || {};
     var flags = "";
@@ -133,12 +144,13 @@
     var r = role(p);
     if (!opts.compact && r === "sole") flags += '<span class="tag flag">Sole author</span>';
     var acts = "";
+    if (!opts.compact) acts += abstractBtn(p.abstract);
     if (p.doi) acts += '<a class="tag" href="https://doi.org/' + esc(p.doi) + '" rel="noopener">DOI</a>';
     if (p.pdf) acts += '<a class="tag" href="' + esc(p.pdf) + '">PDF</a>';
     if (!opts.compact) {
       if (!p.pdf && p.type === "article")
         acts += '<a class="tag" href="mailto:' + esc(S.email) + "?subject=" + encodeURIComponent("PDF request: " + plain(p.title)) + '">Request PDF</a>';
-      acts += '<button class="tag" type="button" data-bib>Cite</button>';
+      acts += blogBtn(p.blog) + pptBtn(p.ppt) + '<button class="tag" type="button" data-bib>Cite</button>';
     }
     var fig = !opts.compact && p.toc;
     return '<li class="pub' + (fig ? ' card pub-card"><figure>' + duo("pubs/" + p.toc, "Graphic for: " + p.title) + "</figure><div>" : '">') +
@@ -146,12 +158,21 @@
       '<div class="authors">' + authorsHTML(p.authors) + "</div>" +
       '<div class="venue">' + venue(p) + "</div>" +
       (p.note && !opts.compact ? '<div class="note">' + p.note + "</div>" : "") +
-      (p.summary && !opts.compact ? '<p class="summary">' + p.summary + "</p>" : "") +
       '<div class="actions">' + flags + acts + "</div>" +
-      (opts.compact ? "" : '<pre class="bib">' + esc(bibtex(p)) + "</pre>") + (fig ? "</div>" : "") + "</li>";
+      (opts.compact ? "" : '<pre class="bib">' + esc(bibtex(p)) + "</pre>") + (fig ? "</div>" : "") + (opts.compact ? "" : abstractBox(p.abstract)) + "</li>";
   }
   function wireBib(root) {
     root.addEventListener("click", function (e) {
+      var a = e.target.closest("[data-abs]"), soon = e.target.closest("[data-soon]");
+      if (a) {
+        var box = a.closest(".pub-card").querySelector(".abstract");
+        box.hidden = !box.hidden;
+        a.setAttribute("aria-expanded", !box.hidden);
+      }
+      if (soon) {
+        soon.textContent = "Coming soon";
+        setTimeout(function () { soon.textContent = "PPT"; }, 2000);
+      }
       var b = e.target.closest("[data-bib]");
       if (!b) return;
       var pre = b.closest(".pub").querySelector(".bib");
@@ -227,8 +248,8 @@
       '<div class="chips" role="group" aria-label="Type">' + types.map(function (t, i) { return '<button class="chip" type="button" data-type="' + t[0] + '" aria-pressed="' + (i === 0) + '">' + t[1] + "</button>"; }).join("") + "</div></div>" +
       '<div id="pub-out"></div>' +
       (T ? '<div class="year-group wide"><h3>Thesis</h3><div class="pub card pub-card"><figure>' + duo("pubs/" + T.toc, "Graphic for the thesis") + '</figure><div><div class="title">' + T.title + '</div>' +
-        '<div class="venue">PhD thesis, ' + T.institution + ", <b>" + T.year + '</b></div><p class="summary">' + T.summary + '</p>' +
-        (T.url ? '<div class="actions"><a class="tag" href="' + esc(T.url) + '" rel="noopener">Read the thesis</a></div>' : "") + "</div></div></div>" : "");
+        '<div class="venue">PhD thesis, ' + T.institution + ", <b>" + T.year + '</b></div>' +
+        '<div class="actions">' + abstractBtn(T.summary, "Summary") + (T.url ? '<a class="tag" href="' + esc(T.url) + '" rel="noopener">Read the thesis</a>' : "") + blogBtn(T.blog) + pptBtn(T.ppt) + "</div></div>" + abstractBox(T.summary) + "</div></div>" : "");
 
     var state = { q: "", yr: "", type: "all" };
     var out = document.getElementById("pub-out");
@@ -237,7 +258,7 @@
       var rows = PUBS.filter(function (p) {
         if (state.type !== "all" && p.type !== state.type) return false;
         if (state.yr && String(p.year) !== state.yr) return false;
-        if (q && (plain(p.title) + " " + plain(p.summary) + " " + p.authors + " " + plain(p.journal) + " " + p.year).toLowerCase().indexOf(q) < 0) return false;
+        if (q && (plain(p.title) + " " + plain(p.abstract || "") + " " + p.authors + " " + plain(p.journal) + " " + p.year).toLowerCase().indexOf(q) < 0) return false;
         return true;
       });
       if (!rows.length) { out.innerHTML = '<p class="empty">No matching publications.</p>'; return; }
@@ -256,7 +277,7 @@
         state.type = b.getAttribute("data-type"); draw();
       });
     });
-    wireBib(out);
+    wireBib(main);
     draw();
   };
 
@@ -307,14 +328,17 @@
     var T = list(window.TALKS), M = list(window.MEETINGS);
     main.innerHTML = head("Talks", "") +
       '<section class="section" style="margin-top:0"><h2>Presentations</h2>' + T.map(function (t) {
+        var paper = PUBS.filter(function (p) { return t.doi && String(p.doi).toLowerCase() === t.doi.toLowerCase(); })[0] || {};
         return '<article class="card pub-card talk">' + (t.toc ? "<figure>" + duo(t.toc, "Graphic for the talk: " + t.title) + "</figure>" : "") +
           '<div><div class="talk-date">' + t.date + (t.kind ? " &middot; " + t.kind : "") + '</div><div class="title">' + t.title + "</div>" +
           '<div class="venue">' + t.event + "<br>" + t.place + "</div>" +
-          (t.doi ? '<div class="actions"><a class="tag" href="https://doi.org/' + esc(t.doi) + '" rel="noopener">Related paper</a></div>' : "") + "</div></article>";
+          '<div class="actions">' + abstractBtn(paper.abstract) + (t.doi ? '<a class="tag" href="https://doi.org/' + esc(t.doi) + '" rel="noopener">Related paper</a>' : "") + pptBtn(t.ppt) + "</div></div>" +
+          abstractBox(paper.abstract, "Abstract of the related paper") + "</article>";
       }).join("") + "</section>" +
       '<section class="section"><h2>Meetings attended</h2><ul class="meetings" style="--half:' + Math.ceil(M.length / 2) + '">' + M.map(function (m) {
         return '<li><span class="when">' + m.date + "</span><div>" + m.name + '<div class="small muted">' + m.place + "</div></div></li>";
       }).join("") + "</ul></section>";
+    wireBib(main);
   };
 
   function personCard(p) {

@@ -438,7 +438,11 @@ body[data-page="research"] .section { scroll-margin-top: 4.5rem; }
 .pub-card figure img { width: 100%; height: auto; }
 .pub-card .title { font-size: 1.04rem; }
 .pub-card .authors { margin-top: .3rem; }
-.pub-card .summary { margin: .7rem 0 .8rem; padding-top: .7rem; border-top: 1px solid var(--rule); font-size: .94rem; line-height: 1.65; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.pub-card .abstract { grid-column: 1 / -1; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: .95rem; line-height: 1.7; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.pub-card .abstract p { margin: 0; }
+.abstract .hb { white-space: nowrap; }
+.pub-card .abstract .from { font-size: .85rem; color: var(--ink-3); margin-bottom: .35rem; }
+.tag[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
 @media (max-width: 800px) {
   .pub-card { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1.2rem 1.25rem; }
   .pub-card figure { max-width: 22rem; width: 100%; margin: 0 auto; }
