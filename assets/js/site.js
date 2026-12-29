@@ -277,10 +277,10 @@
     var T = window.THESIS;
 
     main.innerHTML = head("Publications", "") +
-      stats +
+      '<div class="pub-bar">' + stats +
       '<div class="controls"><input type="search" id="q" placeholder="Search title, author, journal, year" aria-label="Search publications">' +
       '<select id="yr" aria-label="Year"><option value="">All years</option>' + years.map(function (y) { return "<option>" + y + "</option>"; }).join("") + "</select>" +
-      '<div class="chips" role="group" aria-label="Type">' + types.map(function (t, i) { return '<button class="chip" type="button" data-type="' + t[0] + '" aria-pressed="' + (i === 0) + '">' + t[1] + "</button>"; }).join("") + "</div></div>" +
+      '<div class="chips" role="group" aria-label="Type">' + types.map(function (t, i) { return '<button class="chip" type="button" data-type="' + t[0] + '" aria-pressed="' + (i === 0) + '">' + t[1] + "</button>"; }).join("") + "</div></div></div>" +
       '<div id="pub-out"></div>' +
       (T ? '<div class="year-group wide"><h3>Thesis</h3><div class="pub card pub-card"><figure>' + duo("pubs/" + T.toc, "Graphic for the thesis") + '</figure><div><div class="title">' + T.title + '</div>' +
         '<div class="venue">PhD thesis, ' + T.institution + ", <b>" + T.year + '</b></div>' +

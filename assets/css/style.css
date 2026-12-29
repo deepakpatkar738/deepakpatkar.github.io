@@ -219,6 +219,24 @@ body[data-page="cv"] .page-head h1 { margin: 0; }
 }
 .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 
+/* publications: counts, search and filters in one row */
+.pub-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 2rem; margin: 0 0 1.5rem; padding: 1rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.pub-bar .stats { gap: 1.5rem; margin: 0; padding: 0; border: 0; }
+.pub-bar .controls { flex: 1 1 30rem; margin: 0; gap: .6rem; }
+.pub-bar .controls input[type="search"] { flex: 1 1 9rem; min-width: 0; }
+@media (min-width: 640px) { .pub-bar .controls, .pub-bar .chips { flex-wrap: nowrap; } .pub-bar .chip { white-space: nowrap; } }
+.pub-bar input::placeholder { text-overflow: ellipsis; }
+@media (min-width: 780px) and (max-width: 1060px) {
+  .pub-bar { flex-wrap: nowrap; gap: 1.1rem; }
+  .pub-bar .stats { flex: none; flex-wrap: nowrap; gap: .9rem; }
+  .pub-bar .stats span { font-size: .76rem; white-space: nowrap; }
+  .pub-bar .controls { flex: 1 1 0; min-width: 0; gap: .4rem; }
+  .pub-bar .controls input[type="search"] { flex: 1 1 0; }
+  .pub-bar .controls input[type="search"], .pub-bar .controls select { font-size: .84rem; padding: .4rem .45rem; }
+  .pub-bar .chips { gap: .25rem; }
+  .pub-bar .chip { font-size: .78rem; padding: .28rem .55rem; }
+}
+
 .year-group { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 1.25rem; border-top: 1px solid var(--rule); padding-top: 1rem; margin-top: 1rem; }
 .year-group > h3 { font-size: 1.35rem; color: var(--ink-3); margin: 0; font-weight: 500; }
 @media (max-width: 560px) { .year-group { grid-template-columns: 1fr; gap: .25rem; } }
