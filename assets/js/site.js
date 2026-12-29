@@ -299,9 +299,28 @@
       }).join("") + "</nav>" +
       R.map(function (r, i) {
         return '<section class="section" id="area-' + (i + 1) + '"><h2>' + r.title + '<span class="more muted">' + r.period + "</span></h2>" +
-          '<article class="card area"><figure>' + duo("research/" + r.figure, r.caption) + "<figcaption>" + r.caption + "</figcaption></figure>" +
-          "<div><p>" + r.text + "</p>" + deflist(r.rows) + "</div></article></section>";
+          '<article class="card area"><figure>' + duo("research/" + r.figure, r.caption) + "</figure>" +
+          "<div><p>" + r.text + "</p></div></article></section>";
       }).join("");
+    /* Beside the figure the text is 11 full lines. Fonts differ between computers,
+       so the type size is adjusted a little until the last line is full as well. */
+    function fit() {
+      main.querySelectorAll(".area p").forEach(function (p) {
+        p.style.fontSize = p.style.textAlignLast = "";
+        if (matchMedia("(max-width: 800px)").matches) return;
+        var ok = [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6].some(function (k) {
+          p.style.fontSize = (3.5 + k * 0.03) + "cqw";
+          var box = p.getBoundingClientRect(), line = parseFloat(getComputedStyle(p).lineHeight), r = document.createRange();
+          if (Math.round(box.height / line) !== 11) return false;
+          r.selectNodeContents(p);
+          var end = Math.max.apply(null, Array.prototype.map.call(r.getClientRects(), function (c) { return c.bottom > box.bottom - line / 2 ? c.right : 0; }));
+          return (end - box.left) / box.width > 0.9;
+        });
+        if (ok) p.style.textAlignLast = "justify"; else p.style.fontSize = "";
+      });
+    }
+    fit();
+    window.addEventListener("resize", fit);
     /* the page is drawn after loading, so a link such as research.html#area-3 is followed here */
     var t = /^#area-\d+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
     if (t) t.scrollIntoView();
