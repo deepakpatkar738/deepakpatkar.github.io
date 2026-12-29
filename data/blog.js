@@ -94,7 +94,7 @@ window.POSTS = [
   },
 
   {
-    date: "2026",
+    date: "2025",
     title: "What the Molecular Tailoring Approach measures",
     tags: ["methods", "MTA", "many-body expansion"],
     summary: "MTA gives the energy of one hydrogen bond inside a cluster. Here is how it works, what cooperativity means in numbers, and how MTA connects exactly to the many-body expansion.",
@@ -167,7 +167,7 @@ window.POSTS = [
   },
 
   {
-    date: "2026",
+    date: "2025",
     title: "Intermolecular and intramolecular hydrogen bonds",
     tags: ["MTA", "intramolecular"],
     summary: "A hydrogen bond can join two molecules or close a ring inside one. The chemistry is the same, but measuring the two needs different tools.",
