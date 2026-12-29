@@ -376,6 +376,39 @@
       var wide = g.items.some(function (s) { return s.figure; });
       return '<section class="section"><h2>' + g.title + "</h2>" + (wide ? g.items.map(tool).join("") : '<div class="grid">' + g.items.map(tool).join("") + "</div>") + "</section>";
     }).join("");
+    /* program descriptions: four full lines in every card. The type size is
+       changed by a fraction until the last line reaches the right edge. Where
+       four do not fit (narrow windows), all cards get three or five full lines. */
+    function size(p, lines) {
+      p.style.fontSize = p.style.lineHeight = p.style.textAlignLast = "";
+      var css = getComputedStyle(p), base = parseFloat(css.fontSize), line = parseFloat(css.lineHeight), best = 0, px = "";
+      p.style.lineHeight = line + "px";
+      for (var k = 0; k <= 72 && best < 0.92; k++) {
+        for (var sign = -1; sign <= 1; sign += 2) {
+          if (sign < 0 && k > 36) continue;
+          p.style.fontSize = base + sign * k * 0.05 + "px";
+          var box = p.getBoundingClientRect(), r = document.createRange();
+          if (Math.round(box.height / line) !== lines) continue;
+          r.selectNodeContents(p);
+          var q = r.getClientRects(), f = (q[q.length - 1].right - box.left) / box.width;
+          if (f > best + 0.02) { best = f; px = p.style.fontSize; }
+        }
+      }
+      p.style.fontSize = "";
+      return best > 0.75 ? px : "";
+    }
+    function fit() {
+      var P = Array.prototype.slice.call(main.querySelectorAll(".card.tool > p"));
+      [4, 3, 5].some(function (n) {
+        var px = P.map(function (p) { return size(p, n); });
+        if (!px.every(Boolean)) return false;
+        P.forEach(function (p, i) { p.style.fontSize = px[i]; p.style.textAlignLast = "justify"; });
+        return true;
+      });
+    }
+    fit();
+    window.addEventListener("resize", fit);
+    if (document.fonts) document.fonts.ready.then(fit);
   };
 
   PAGES.talks = function () {

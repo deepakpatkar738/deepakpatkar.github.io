@@ -13,21 +13,21 @@ window.SOFTWARE = [
     items: [
       {
         name: "iHBEQuant", logo: "ihbequant",
-        text: "Energy of each individual hydrogen bond in a molecular cluster, by the Molecular Tailoring Approach. It writes and runs all the Gaussian inputs.",
+        text: "Energy of each individual hydrogen bond in a molecular cluster, by the Molecular Tailoring Approach. It writes and runs the Gaussian inputs of all fragments.",
         io: [ ["Input", "XYZ file of the cluster"], ["Result", "Energy in the cluster, energy of the isolated dimer, cooperativity"] ],
         links: [ { label: "GitHub", url: "https://github.com/deepakpatkar738/iHBEQuant" },
                  { label: "Manual", url: "https://github.com/deepakpatkar738/iHBEQuant/blob/main/manual/iHBEQuant_manual.pdf" } ]
       },
       {
         name: "IntraHBQ", logo: "intrahbq",
-        text: "Energy of each hydrogen bond inside a single molecule. It detects the bonds, cuts out the donor and acceptor groups and caps the broken bonds.",
+        text: "Energy of each hydrogen bond inside a single molecule. It detects the bonds, cuts out the donor and acceptor groups and caps the broken bonds with hydrogen.",
         io: [ ["Input", "XYZ file or Gaussian input of the molecule"], ["Result", "Hydrogen-bond energies and cooperativity contributions"] ],
         links: [ { label: "GitHub", url: "https://github.com/deepakpatkar738/IntraHBQ" },
                  { label: "Manual", url: "https://github.com/deepakpatkar738/IntraHBQ/blob/main/manual/IntraHBQ_manual.pdf" } ]
       },
       {
         name: "MetSiteFinder", logo: "metsitefinder",
-        text: "Metal-binding sites and metal&ndash;metal pairs in proteins and peptides, from geometry alone. It found 16 of the 18 copper positions tested.",
+        text: "Metal-binding sites and metal&ndash;metal pairs in proteins and peptides, from their geometry alone. It found 16 of the 18 copper positions in seven copper proteins.",
         io: [ ["Input", "PDB file with hydrogens; Cu, Zn, Fe, Co or Mn"], ["Result", "Ranked single sites and metal pairs"] ],
         links: [ { label: "GitHub", url: "https://github.com/deepakpatkar738/MetSiteFinder" },
                  { label: "Manual", url: "https://github.com/deepakpatkar738/MetSiteFinder/blob/main/manual/MetSiteFinder_manual.pdf" } ]
