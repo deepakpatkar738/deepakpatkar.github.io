@@ -447,17 +447,17 @@ body[data-page="research"] .section { scroll-margin-top: 4.5rem; }
 .meetings .when { color: var(--accent); font-size: .92rem; }
 
 /* people page */
-.team { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; }
-.team .person { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .9rem; flex: 0 0 calc((100% - 2.5rem) / 3); padding: 1.5rem 1.25rem; }
+.team { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.team .person { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .9rem; padding: 1.5rem 1.25rem; }
 .team .person img, .team .person .ph { width: 120px; height: 120px; border-radius: 50%; }
 .team .person > div:last-child { display: flex; flex-direction: column; flex: 1; width: 100%; }
 .team .plinks { justify-content: center; margin-top: auto; }
 @media (max-width: 800px) {
   .meetings { display: block; }
-  .team .person { flex-basis: calc((100% - 1.25rem) / 2); }
+  .team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
-  .team .person { flex-basis: 100%; }
+  .team { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* home page: two equal columns, a line between papers */
