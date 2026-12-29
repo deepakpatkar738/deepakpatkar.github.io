@@ -2,22 +2,22 @@
    TALKS (you presented) and MEETINGS (you attended)  -  newest first.
    toc:   graphic beside the talk: assets/img/<toc>.svg and <toc>-dark.svg
    doi:   the related paper (optional); its abstract comes from publications.js
-   ppt:   slides, e.g. "papers/x.pptx" (optional). Without it the PPT button says "Coming soon".
+   ppt:   slides, e.g. "slides/x.pdf" (optional). Without it the PPT button says "Coming soon".
    ========================================================================== */
 
 window.TALKS = [
   { date: "Mar 2023", event: "National Seminar on Recent Advances in Chemical Sciences", place: "Dr. Harisingh Gour Vishwavidyalaya, Sagar", kind: "Oral",
     title: "Competition between self- and cross-associating hydrogen bonds in neutral ammonia&ndash;water clusters: energetic insights by molecular tailoring approach",
-    toc: "pubs/ammonia-water", doi: "10.1002/cphc.202200476" },
+    toc: "pubs/ammonia-water", doi: "10.1002/cphc.202200476", ppt: "slides/ammonia-water.pdf" },
   { date: "Sep 2022", event: "DAE Symposium on Current Trends in Theoretical Chemistry", place: "Chemistry Division, BARC, Mumbai", kind: "",
     title: "Energetic ordering of hydrogen bond strengths in methanol&ndash;water clusters: insights via molecular tailoring approach",
-    toc: "pubs/methanol-water", doi: "10.1002/cphc.202200143" },
+    toc: "pubs/methanol-water", doi: "10.1002/cphc.202200143", ppt: "slides/methanol-water.pdf" },
   { date: "Dec 2021", event: "Theoretical Chemistry Symposium", place: "IISER Kolkata / IACS Kolkata", kind: "",
     title: "Estimation of individual hydrogen bond strengths and cooperativity in (HF)<sub>m</sub>(H<sub>2</sub>O)<sub>n</sub>, (m + n) = 2 to 8 clusters via molecular tailoring approach",
-    toc: "pubs/hf-water", doi: "10.1039/D1NJ05431G" },
+    toc: "pubs/hf-water", doi: "10.1039/D1NJ05431G", ppt: "slides/hf-water.pdf" },
   { date: "Sep 2021", event: "DAE Symposium on Current Trends in Theoretical Chemistry", place: "Chemistry Division, BARC, Mumbai", kind: "",
     title: "Evaluation of individual H-bond strengths and cooperativity in (HF)<sub>m</sub>(H<sub>2</sub>O)<sub>n</sub>, (m + n) = 2 to 8 clusters",
-    toc: "talks/hf-water-range", doi: "10.1039/D1NJ05431G" },
+    toc: "talks/hf-water-range", doi: "10.1039/D1NJ05431G", ppt: "slides/hf-water.pdf" },
   { date: "Jan 2021", event: "International Seminar on Current Trends in Chemical and Pharmaceutical Sciences", place: "Dr. Harisingh Gour Vishwavidyalaya, Sagar", kind: "",
     title: "Theoretical study of hydrosilylation of olefin catalyzed by cationic calcium hydride catalyst",
     toc: "talks/calcium" }
