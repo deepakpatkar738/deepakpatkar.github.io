@@ -219,6 +219,30 @@
       "</section></div>";
 
     main.innerHTML = html;
+
+    /* biography: choose the text size nearest to 16 px that fills the last line,
+       so the block ends straight at the right edge in every browser and window */
+    var bio = main.querySelector(".about p:last-child"), wide = 0;
+    function fill() {
+      var r = document.createRange(); r.selectNodeContents(bio);
+      var q = r.getClientRects(), b = bio.getBoundingClientRect();
+      return (q[q.length - 1].right - b.left) / b.width;
+    }
+    function fit() {
+      if (!bio || bio.clientWidth === wide) return;
+      wide = bio.clientWidth;
+      bio.style.textAlignLast = "auto";
+      for (var k = 0; k <= 30; k++) {
+        for (var sign = -1; sign <= 1; sign += 2) {
+          bio.style.fontSize = 16 + sign * k * 0.05 + "px";
+          if (fill() > 0.94) { bio.style.textAlignLast = "justify"; return; }
+        }
+      }
+      bio.style.fontSize = "";
+    }
+    fit();
+    window.addEventListener("resize", fit);
+    window.addEventListener("load", fit);
   };
 
   PAGES.publications = function () {
