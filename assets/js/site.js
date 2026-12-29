@@ -254,7 +254,8 @@
   PAGES.publications = function () {
     var counted = PUBS.filter(function (p) { return p.type !== "forthcoming" && !p.published; });
     var articles = counted.filter(function (p) { return p.type === "article"; }).length;
-    var pre = counted.filter(function (p) { return p.type === "preprint"; }).length;
+    /* every preprint counts here; first and sole author count each paper once */
+    var pre = PUBS.filter(function (p) { return p.type === "preprint"; }).length;
     var first = counted.filter(function (p) { return role(p) === "first" || role(p) === "sole"; }).length;
     var sole = counted.filter(function (p) { return role(p) === "sole"; }).length;
     var stats = '<div class="stats">' +
