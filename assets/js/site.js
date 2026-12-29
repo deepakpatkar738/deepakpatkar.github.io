@@ -409,34 +409,61 @@
       '<section class="section"><h2>Publications and talks</h2><p>See <a href="publications.html">Publications</a> and <a href="talks.html">Talks</a>.</p></section>';
   };
 
+  /* energy units: how many of each unit make one hartree (CODATA 2022) */
+  var UNITS = [["kcal/mol", 627.509474], ["kJ/mol", 2625.49964], ["hartree", 1], ["eV", 27.2113862], ["cm<sup>&minus;1</sup>", 219474.6314], ["K", 315775.025]];
+
   PAGES.links = function () {
-    var secs = list(window.LINKS);
+    var secs = list(window.LINKS), pick = "";
     main.innerHTML = head("Links", "") +
-      '<div class="controls"><input type="search" id="lq" placeholder="Search the links" aria-label="Search the links"></div>' +
+      '<div class="controls"><input type="search" id="lq" placeholder="Search the links, for example docking or basis set" aria-label="Search the links">' +
+      '<div class="chips" role="group" aria-label="Topic">' + ["All"].concat(secs.map(function (s) { return s.title; }), "Energy units").map(function (t, i) {
+        return '<button class="chip" type="button" data-sec="' + (i ? esc(t) : "") + '" aria-pressed="' + !i + '">' + t + "</button>";
+      }).join("") + "</div></div>" +
       '<div id="link-out">' + secs.map(function (s) {
-        return '<section class="section link-sec"><h2>' + s.title + "</h2>" + list(s.groups).map(function (g) {
-          return '<div class="link-group"><h3>' + g.name + '</h3><ul class="linklist">' + list(g.items).map(function (it) {
-            return '<li><a href="' + esc(it.url) + '" target="_blank" rel="noopener">' + it.name + "</a></li>";
+        return '<section class="section link-sec" data-sec="' + esc(s.title) + '"><h2>' + s.title + "</h2>" + list(s.groups).map(function (g) {
+          return '<div class="card link-group"><h3>' + g.name + '</h3><ul class="linklist">' + list(g.items).map(function (it) {
+            return '<li><a href="' + esc(it.url) + '" target="_blank" rel="noopener">' + it.name + "</a>" + (it.note ? '<span class="note">' + it.note + "</span>" : "") + "</li>";
           }).join("") + "</ul></div>";
         }).join("") + "</section>";
-      }).join("") + '</div><p class="empty" id="link-empty" hidden>No links match.</p>';
+      }).join("") +
+      '<section class="section link-sec" data-sec="Energy units"><h2>Energy units</h2><div class="card link-group"><h3>Type in any box, the others follow</h3><div class="units">' +
+      UNITS.map(function (u, i) { return '<label><input type="number" step="any" data-unit="' + i + '"><span>' + u[0] + "</span></label>"; }).join("") +
+      "</div></div></section>" +
+      '</div><p class="empty" id="link-empty" hidden>No links match.</p>';
 
-    var q = document.getElementById("lq");
-    q.addEventListener("input", function () {
+    var q = document.getElementById("lq"), boxes = main.querySelectorAll("[data-unit]");
+    function convert(from) {
+      var h = parseFloat(boxes[from].value) / UNITS[from][1];
+      boxes.forEach(function (b, i) { if (i !== from) b.value = isFinite(h) ? Number((h * UNITS[i][1]).toPrecision(7)) : ""; });
+    }
+    boxes.forEach(function (b, i) { b.addEventListener("input", function () { convert(i); }); });
+    boxes[0].value = 1; convert(0);
+
+    /* a word finds a link by its name, its note or the heading above it */
+    function filter() {
       var v = q.value.trim().toLowerCase(), any = false;
+      function has(el) { return el.textContent.toLowerCase().indexOf(v) >= 0; }
       main.querySelectorAll(".link-sec").forEach(function (sec) {
-        var secHit = false;
+        var open = !pick || sec.getAttribute("data-sec") === pick, secHit = false;
         sec.querySelectorAll(".link-group").forEach(function (g) {
-          var gHit = false;
+          var all = !v || has(g.querySelector("h3")) || has(sec.querySelector("h2")), gHit = all || (g.querySelector(".units") && has(g));
           g.querySelectorAll("li").forEach(function (li) {
-            var hit = !v || li.textContent.toLowerCase().indexOf(v) >= 0;
+            var hit = all || has(li);
             li.hidden = !hit; if (hit) gHit = true;
           });
           g.hidden = !gHit; if (gHit) secHit = true;
         });
-        sec.hidden = !secHit; if (secHit) any = true;
+        sec.hidden = !(open && secHit); if (open && secHit) any = true;
       });
       document.getElementById("link-empty").hidden = any;
+    }
+    q.addEventListener("input", filter);
+    main.querySelectorAll(".chip").forEach(function (b) {
+      b.addEventListener("click", function () {
+        pick = b.getAttribute("data-sec");
+        main.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", c === b); });
+        filter();
+      });
     });
   };
 
